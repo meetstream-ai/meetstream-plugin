@@ -2,16 +2,26 @@
   "$schema": "https://cursor.com/schemas/cursor-plugin/plugin.json",
   "name": "meetstream",
   "displayName": "MeetStream",
-  "version": "3.5.1",
-  "description": "Build tracks: 1) the Recording bot (meeting bots for Zoom, Google Meet and Microsoft Teams: post-call or real-time transcription); 2) the Bridge server (agents on your own stack, free local models); 3) the hosted Agents API (voice agents; LiveKit and local agents coming soon). Hosted MeetStream MCP server with browser sign-in.",
+  "version": "3.5.2",
+  "description": "Send a bot into any Zoom, Google Meet or Microsoft Teams call from your agent. Get the recording, speaker-labelled transcripts live or after the call, chat and participants, and run voice agents that listen and speak in the meeting. Sign in once in the browser, no API keys to copy.",
   "author": {
     "name": "MeetStream",
-    "email": "hello@meetstream.ai"
+    "email": "hello@meetstream.ai",
+    "url": "https://meetstream.ai"
   },
   "homepage": "https://meetstream.ai",
   "repository": "https://github.com/meetstream-ai/meetstream-plugin",
   "license": "MIT",
-  "keywords": ["meetstream", "meeting-bot", "meeting-notes", "transcription", "zoom", "google-meet", "microsoft-teams", "mcp"],
+  "keywords": [
+    "meetstream",
+    "meeting-bot",
+    "meeting-notes",
+    "transcription",
+    "zoom",
+    "google-meet",
+    "microsoft-teams",
+    "mcp"
+  ],
   "skills": "./skills",
   "mcpServers": "./mcp.json"
 }

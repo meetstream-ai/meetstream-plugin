@@ -320,8 +320,8 @@ def build_claude_directory(out: Path) -> None:
     copy_file(ROOT / "listing" / "brand" / "icon-512.png", d / "icon.png")
     copy_file(ROOT / "LICENSE", d / "LICENSE")
     write_text(d / "README.md", readme(
-        "Claude", "Install **MeetStream** from the Claude plugin directory. Developers can also add the full "
-        "plugin with `/plugin marketplace add meetstream-ai/meetstream-plugin`."))
+        "Claude", "Install **MeetStream** from the Claude plugin directory, or in Claude Code run:\n\n"
+        "```\n/plugin install meetstream --marketplace meetstream-ai/meetstream-plugin\n```"))
 
     def skill_transform(name: str, rel: str, text: str) -> str:
         if rel != "SKILL.md":

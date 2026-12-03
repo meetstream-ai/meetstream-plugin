@@ -1,11 +1,11 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "meetstream",
-  "version": "3.5.1",
-  "description": "Meeting bots for Zoom, Google Meet and Microsoft Teams: send a bot to a call, then get the recording, the transcript, the participants and the chat, or stream live data during the call. Includes the hosted MeetStream MCP server (browser sign-in) and skills for notetakers, sales coaches, calendar auto-recording and voice agents.",
+  "version": "3.5.2",
+  "description": "Send a bot into any Zoom, Google Meet or Microsoft Teams call from your agent. Get the recording, speaker-labelled transcripts live or after the call, chat and participants, and run voice agents that listen and speak in the meeting. Sign in once in the browser, no API keys to copy.",
   "author": {
     "name": "MeetStream",
-    "email": "sidhdharth@meetstream.ai",
+    "email": "hello@meetstream.ai",
     "url": "https://meetstream.ai"
   },
   "homepage": "https://meetstream.ai",
@@ -33,7 +33,7 @@
       "interface": {
         "displayName": "MeetStream",
         "shortDescription": "Meeting bots for your agent",
-        "longDescription": "MeetStream is meeting-bot infrastructure. A bot joins a Zoom, Google Meet or Microsoft Teams call as a visible participant, records it and transcribes it. Ask your agent to send a bot to a meeting link, then get the transcript, an AI summary, the recording, the participants and the in-meeting chat. Build tracks: 1) the Recording bot, with post-call or real-time transcription; 2) the Bridge server, for an agent in the meeting on your own stack; 3) the hosted Agents API for voice agents (bring-your-own-infra and local-agent options are coming soon). Zoom bots join through your own Zoom app with an OBF or ZAK token, so set up a Zoom Meeting SDK app before the first Zoom bot. Sign in once in the browser through the hosted MeetStream MCP server; no API key is pasted into the chat.",
+        "longDescription": "MeetStream gives your agent its own meeting bots. A bot joins a Zoom, Google Meet or Microsoft Teams call as a named participant, records it and transcribes it with speaker labels. Ask in plain words: \"send a bot to this link\", \"what were the action items\", \"stream the transcript to my webhook\". What you can build: AI notetakers and recap emails; live captions and sales coaching; Google Calendar auto-recording; agents that listen and talk in the meeting, on your own server (bridge) or hosted by MeetStream. You sign in once in the browser through the hosted MeetStream MCP server, so no API key goes into the chat. The skills also drive the meetstream CLI for local webhooks, a local mock server and project scaffolds. Zoom bots join through your own Zoom Meeting SDK app (OBF or ZAK token), so set that app up before the first Zoom bot.",
         "developerName": "MeetStream",
         "category": "productivity",
         "capabilities": [

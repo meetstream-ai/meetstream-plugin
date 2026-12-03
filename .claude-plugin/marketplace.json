@@ -1,6 +1,6 @@
 {
   "name": "meetstream-ai",
-  "description": "MeetStream plugins for Claude Code: AI notetakers, sales coaches, real-time transcription, Google Calendar auto-recording, and meeting intelligence",
+  "description": "MeetStream for coding agents: meeting bots, recordings, live and post-call transcripts, and voice agents for Zoom, Google Meet and Microsoft Teams.",
   "owner": {
     "name": "MeetStream",
     "email": "hello@meetstream.ai",
@@ -9,10 +9,23 @@
   "plugins": [
     {
       "name": "meetstream",
-      "description": "MeetStream build tracks: the Recording bot (meeting bots, recordings, post-call or real-time transcripts for Zoom, Google Meet and Teams), the Bridge server (agents on your own stack, free local models) and the hosted Agents API (voice agents). Fastest path first: MCP tools or the meetstream CLI, minimal API and SDK calls for app code, with links to the latest docs.",
+      "description": "Send a bot into any Zoom, Google Meet or Microsoft Teams call from your agent. Get the recording, speaker-labelled transcripts live or after the call, chat and participants, and run voice agents that listen and speak in the meeting. Sign in once in the browser, no API keys to copy.",
+      "author": {
+        "name": "MeetStream",
+        "email": "hello@meetstream.ai",
+        "url": "https://meetstream.ai"
+      },
       "source": "./",
       "homepage": "https://meetstream.ai",
       "category": "developer-tools",
+      "tags": [
+        "meeting-bot",
+        "transcription",
+        "voice-agent",
+        "zoom",
+        "google-meet",
+        "microsoft-teams"
+      ],
       "keywords": [
         "meeting-intelligence",
         "ai-notetaker",
