@@ -2,11 +2,11 @@
   "id": "meetstream",
   "name": "@meetstream-ai/meetstream",
   "displayName": "MeetStream",
-  "version": "3.5.1",
-  "description": "Meeting bots for Zoom, Google Meet and Microsoft Teams: send a bot to a call, then get the recording, the transcript, the participants and the chat, or stream live data during the call. Includes the hosted MeetStream MCP server (browser sign-in) and skills for notetakers, sales coaches, calendar auto-recording and voice agents.",
+  "version": "3.5.2",
+  "description": "Send a bot into any Zoom, Google Meet or Microsoft Teams call from your agent. Get the recording, speaker-labelled transcripts live or after the call, chat and participants, and run voice agents that listen and speak in the meeting. Sign in once in the browser, no API keys to copy.",
   "author": {
     "name": "MeetStream",
-    "email": "sidhdharth@meetstream.ai",
+    "email": "hello@meetstream.ai",
     "url": "https://meetstream.ai"
   },
   "homepage": "https://meetstream.ai",

@@ -1,17 +1,25 @@
 <div align="center">
 
-<img src="https://framerusercontent.com/images/qADooqa4mVlS7haEXkSI2cgaE.png" alt="MeetStream" width="80" />
+<img src="assets/icon.png" alt="MeetStream" width="80" />
 
 # MeetStream for Claude Code
 
 **Meeting bots for Zoom, Google Meet and Microsoft Teams: recordings, transcripts and live data from your agent or your app, plus agents that talk in the meeting, on your own stack or hosted.**
 
-[![Plugin Version](https://img.shields.io/badge/plugin-v3.5.1-5C4EFF?style=for-the-badge)](https://github.com/meetstream-ai/meetstream-plugin)
+[![Plugin Version](https://img.shields.io/badge/plugin-v3.5.2-5C4EFF?style=for-the-badge)](https://github.com/meetstream-ai/meetstream-plugin)
 [![Live-Tested](https://img.shields.io/badge/endpoints-live--tested-10B981?style=for-the-badge)](https://github.com/meetstream-ai/meetstream-plugin/commits/main)
 [![MIT License](https://img.shields.io/badge/license-MIT-yellow?style=for-the-badge)](LICENSE)
 [![Get API Key](https://img.shields.io/badge/get%20api%20key-app.meetstream.ai-0EA5E9?style=for-the-badge)](https://app.meetstream.ai/api-keys)
 
 </div>
+
+---
+
+Ask your coding agent to put a bot in a Zoom, Google Meet or Microsoft Teams call, and it does. The bot records the call and transcribes it with speaker labels, live or after the call. Your agent can then read the transcript, the chat and the participants, write the notes, or run a voice agent that talks in the meeting.
+
+- **Sign in once in the browser.** The hosted MeetStream MCP server uses OAuth; no API key goes into the chat.
+- **Build real apps, not only demos.** The skills scaffold notetakers, live captions, sales coaches, Google Calendar auto-recording and meeting agents, and test them against a local mock before you spend credit.
+- **Works in the agent you use.** Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, Antigravity, Hermes and OpenClaw.
 
 ---
 

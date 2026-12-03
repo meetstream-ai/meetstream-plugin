@@ -1,13 +1,14 @@
 {
   "name": "meetstream",
-  "description": "Build tracks: 1) the Recording bot (meeting bots for Zoom, Google Meet and Microsoft Teams; post-call or real-time transcription for notetakers, live coaching and calendar auto-recording); 2) the Bridge server (agents in the meeting on your own stack, with free local models or your harness's model); 3) the hosted Agents API (voice agents: MeetStream's default keys or your own keys; LiveKit and local agents coming soon). Includes the hosted MeetStream MCP server (browser sign-in) and wraps the meetstream CLI for local commands. Works with Zoom, Google Meet, and Microsoft Teams, including signed-in bots.",
-  "version": "3.5.1",
+  "displayName": "MeetStream",
+  "description": "Send a bot into any Zoom, Google Meet or Microsoft Teams call from your agent. Get the recording, speaker-labelled transcripts live or after the call, chat and participants, and run voice agents that listen and speak in the meeting. Sign in once in the browser, no API keys to copy.",
+  "version": "3.5.2",
   "author": {
     "name": "MeetStream",
     "email": "hello@meetstream.ai",
     "url": "https://meetstream.ai"
   },
-  "homepage": "https://github.com/meetstream-ai/meetstream-plugin",
+  "homepage": "https://meetstream.ai",
   "repository": "https://github.com/meetstream-ai/meetstream-plugin",
   "license": "MIT",
   "keywords": [
@@ -50,5 +51,10 @@
     "recall-alternative",
     "migrate-from-recall"
   ],
-  "mcpServers": "./.mcp.json"
+  "mcpServers": "./.mcp.json",
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://docs.meetstream.ai",
+  "supportUrl": "https://meetstream.ai/contact",
+  "privacyPolicyUrl": "https://meetstream.ai/privacy-policy",
+  "termsOfServiceUrl": "https://meetstream.ai/terms-of-use"
 }

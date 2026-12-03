@@ -2,6 +2,15 @@
 
 All notable changes to the MeetStream Claude Code plugin.
 
+## [3.5.2] - 2026-12-03
+
+Store listings (MS-2553).
+
+### Changed
+- Every store listing now has the MeetStream logo, MeetStream as the developer and a short, plain description of what the plugin does. The root Claude plugin gets `icon`, `displayName`, docs, support, privacy and terms links; the marketplace entry gets `author` and `tags`.
+- One author for every store build: MeetStream, hello@meetstream.ai.
+- The README opens with what the plugin does for the user before the build tracks. The Claude directory README has the one-step install line.
+
 ## [3.5.1] - 2026-11-27
 
 Parity with the CLI 1.1 and SDK 1.5.0 fixes (MS-2488), and findings from the first live round against the real API.
