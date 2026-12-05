@@ -3,7 +3,7 @@
 
 Set one provider in `recording_config.transcript.provider`. Prices: see the pricing page, never quote from memory.
 
-Sources: llms b5a4ab82. Latest docs: https://docs.meetstream.ai/llms.txt (append `.md` to any page).
+Sources: llms a33a2e5c. Latest docs: https://docs.meetstream.ai/llms.txt (append `.md` to any page).
 
 ## After the call
 

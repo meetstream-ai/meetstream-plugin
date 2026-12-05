@@ -9,7 +9,7 @@
    "post": {
     "operationId": "bots_createBot",
     "summary": "Create Bot",
-    "description": "Use the dropdown above the code panel to see example payloads for common configurations.",
+    "description": "To create a meeting bot, send `POST https://api.meetstream.ai/api/v1/bots/create_bot` with your API key in the `Authorization: Token <YOUR_API_KEY>` header and the meeting URL in `meeting_link`. MeetStream reads the platform (Zoom, Google Meet or Microsoft Teams) from the link and returns `201` with a `bot_id`, which you then use to check the bot's status and to get its recording and transcript.\n\nUse the dropdown above the code panel to see example payloads for common configurations. For a step-by-step walkthrough, see [Create your first bot](/guides/get-started/create-your-first-bot).\n\n**How do I add a bot to a Zoom meeting?** Save your Zoom app's Client ID and Client Secret under **Integrations** > **Zoom** in the dashboard, then send the Zoom invite link as `meeting_link`. The bot joins through your own Zoom app. For a meeting outside your app's Zoom account, also send `zoom.obf_url` or `zoom.zak_url`. See [Zoom](/guides/platforms/zoom) and [Zoom authenticated bots](/guides/app-integrations/zoom-authenticated-bots).\n\n**How do I send the bot later instead of now?** Add `join_at` with an ISO 8601 time up to 90 days ahead. The response then has `status: \"Scheduled\"`. See [Scheduling bots](/guides/features/scheduling-bots).\n\n**Does the bot record video?** Only when you send `video_required: true`. The default is `false`, an audio-only bot, and transcripts, diarization and speaker timelines work without video.\n\n**How do I stop a retry from creating a second bot?** Send an `Idempotency-Key` header, or a `deduplication_key` in the body. See [Deduplication & idempotency keys](/guides/features/deduplication-idempotency-keys).\n\nRelated: [MeetStream Meeting Bot API](https://meetstream.ai/meeting-bot-api) and the [Create Bot Payload Reference](/api-reference/create-bot-payload-reference).",
     "tags": [
      "bots"
     ],
@@ -2676,7 +2676,7 @@
    "post": {
     "operationId": "googleLogin_createGoogleLogin",
     "summary": "Create Google Login",
-    "description": "Add a Google account for bots to sign in as, so they join Google Meet as a named participant and bypass the lobby.",
+    "description": "A Google login is a bot account in your own dedicated Google Workspace that MeetStream signs in as, so a Google Meet bot joins as a named, signed-in participant instead of a guest. The flow is: point that Workspace's legacy SSO profile at MeetStream, register the domain with `POST /api/v1/google-login-domains` (`sso_workspace_domain`), add each bot account here with `domain`, `email`, `sso_private_key_pem` and `sso_cert_pem`, then call `POST /api/v1/bots/create_bot` with `google_meet.login_required: true` and `google_meet.google_login_domain` set to that domain.\n\nAdd a Google account for bots to sign in as, so they join Google Meet as a named participant and bypass the lobby. Full setup, including the Google Admin steps: [Google Signed-In Bots](/guides/app-integrations/google-signed-in-bots).",
     "tags": [
      "googleLogin"
     ],

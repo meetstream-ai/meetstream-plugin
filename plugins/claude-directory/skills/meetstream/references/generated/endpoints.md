@@ -3,11 +3,158 @@
 
 Every public operation: 69 in the API spec, plus 15 routes that the docs describe only in guides. REST base URL `https://api.meetstream.ai`, header `Authorization: Token <key>` (MCP uses OAuth, not this header). Request fields in **bold** are required.
 
-Sources: openapi v1.0.0 63c037d5; llms b5a4ab82. Latest docs: https://docs.meetstream.ai/llms.txt (append `.md` to any page).
+Sources: openapi v1.0.0 ac2a3b37; llms a33a2e5c. Latest docs: https://docs.meetstream.ai/llms.txt (append `.md` to any page).
 
-## Parts
+## Contents
 
-This reference is split into files under 20 KB. Open the part you need:
+- [Bots](#bots)
+- [Transcription](#transcription)
+- [Calendar](#calendar)
+- [Google signed-in bots](#google-signed-in-bots)
+- [Teams signed-in bots](#teams-signed-in-bots)
+- [MIA voice agents](#mia-voice-agents)
+- [Billing](#billing)
+- [Guide-only routes](#guide-only-routes)
+- [Retired routes](#retired-routes)
+- [Dashboard only, no API](#dashboard-only-no-api)
 
-- [`endpoints-bots.md`](endpoints-bots.md): Bots; Transcription; Calendar; Google signed-in bots
-- [`endpoints-teams-signed-in-bots.md`](endpoints-teams-signed-in-bots.md): Teams signed-in bots; MIA voice agents; Billing; Guide-only routes; Retired routes; Dashboard only, no API
+## Bots
+
+| Method and path | What it does | Request | Docs |
+|---|---|---|---|
+| `POST /api/v1/bots/create_bot` | Send a bot to a Zoom, Google Meet or Microsoft Teams meeting, now or at join_at. | body: **meeting_link** + 27 optional; responses: 200, 400, 401, 403, 404, 409, 422, 429, 500, 503, 507 | Create Bot |
+| `PATCH /api/v1/calendar/scheduled_bots/{bot_id}` | Change the join time of a bot that is already scheduled, instead of deleting it and creating a replacement. | body: **scheduled_join_time**; responses: 200 | Reschedule Bot |
+| `DELETE /api/v1/calendar/scheduled_bots/{bot_id}` | Cancel a bot scheduled for a future meeting so it never dials in, for when the meeting is called off or moved. | responses: 200 | Delete Scheduled Bot |
+| `GET /api/v1/bots/{bot_id}/status` | Check where a meeting bot is in its lifecycle, from joining and in-meeting through recording to stopped, without waiting for the next webhook. | responses: 200 | Get Bot Status |
+| `GET /api/v1/bots/{bot_id}` | Fetch a bot's record: configuration, status, status timeline and artifact availability. | responses: 200, 403, 404 | Get Bot |
+| `GET /api/v1/bots/{bot_id}/detail` | Participants activity can be fetched from the link in the response payload. | responses: 200, 403, 404 | Get Bot Details |
+| `GET /api/v1/bots/{bot_id}/get_audio` | Get a download URL for the mixed meeting audio the bot recorded, the single blended track containing every participant in the call. | responses: 200 | Get Bot Audio |
+| `GET /api/v1/bots/{bot_id}/get_video` | Get a download URL for the full meeting video the bot recorded on Zoom, Google Meet or Microsoft Teams. | responses: 200 | Get Bot Video |
+| `GET /api/v1/bots/{bot_id}/get_recording_streams` | List the per-participant video recordings from a meeting, one stream per participant, each with its own download URL. | responses: 200 | Get Recording Streams |
+| `GET /api/v1/bots/{bot_id}/get_audio_streams` | List the per-participant audio recordings from a meeting, one track per participant, with the availability status of each. | responses: 200 | Get Audio Streams |
+| `GET /api/v1/bots/{bot_id}/remove_bot` | Ask a bot to leave its meeting. | responses: 200, 404 | Remove Bot |
+| `POST /api/v1/bots/{bot_id}/remove_bot` | POST form of Remove Bot. | responses: 200, 404 | Remove Bot (POST) |
+| `GET /api/v1/bots/{bot_id}/stop_status` | Check the progress of a stop request without stopping the bot again: requested, acknowledged, stopped, force-stopped or failed. | responses: 200, 404 | Get Stop Status |
+| `POST /api/v1/bots/{bot_id}/pause_recording` | Temporarily pauses capture for a bot that is in a Google Meet, Zoom or Microsoft Teams meeting. | responses: 200, 403, 404, 409, 429, 503 | Pause Bot Recording |
+| `POST /api/v1/bots/{bot_id}/resume_recording` | Resumes normal video, audio, stream, and real-time transcription capture for a paused bot in a Google Meet, Zoom or Microsoft Teams meeting. | responses: 200, 403, 404, 409, 429, 503 | Resume Bot Recording |
+| `GET /api/v1/bots/{bot_id}/get_speaker_timeline` | Get an ordered timeline of who spoke and when, with start and end times and the text of each speaking turn, for diarization and analytics. | responses: 200, 403, 404 | Get Speaker Timeline |
+| `GET /api/v1/bots/{bot_id}/get_chats` | Read the in-meeting chat the bot captured, with the sender, timestamp and text of every message posted during the call. | responses: 200 | Get Bot Chats |
+| `GET /api/v1/bots/{bot_id}/screenshots` | List the screenshots captured for a bot, newest first, with a one-hour download URL for each. | query: action, continuation_token, limit, meta, recorded_at_after, recorded_at_before; responses: 200, 403, 404 | Get Bot Screenshots |
+| `GET /api/v1/bots/{bot_id}/screenshots/{id}` | Fetch one screenshot by id, with a fresh one-hour download URL. | responses: 200, 400, 403, 404 | Get Screenshot |
+| `GET /api/v1/bots/{bot_id}/get_participants` | List everyone who was in the meeting, with join and leave times, so you can attribute speech and build attendance records. | responses: 200 | Fetch Participants |
+| `DELETE /api/v1/bots/{bot_id}/delete` | Permanently delete a bot's stored recordings, transcripts and other media. | responses: 200 | Delete Data |
+| `GET /api/v1/bots` | List every bot in the workspace, filtered by status, platform, date range or your own custom attributes, for dashboards and reconciliation. | query: cursor, custom_attr[...], from, limit, platform, status, to; responses: 200 | List Bots |
+| `POST /api/v1/bots/{bot_id}/send_message` | Post a chat message into a live meeting as the bot, so your agent can answer a question, share a link or confirm an action in the call. | body: **message** + 1 optional; responses: 200, 400, 403, 404, 409, 429, 503 | Send Message |
+| `POST /api/v1/bots/{bot_id}/send_image` | Send an image into a live meeting as the bot's video feed, with a display duration. | body: img_url, img, display_duration, metadata; responses: 200, 400, 403, 404, 409, 429 | Send Image |
+| `POST /api/v1/bots/{bot_id}/send_command` | Send a command to a bot that is in a live meeting. | body: **command**; responses: 200, 400, 403, 404, 409, 429, 501, 502, 503 | Send Command |
+
+## Transcription
+
+| Method and path | What it does | Request | Docs |
+|---|---|---|---|
+| `GET /api/v1/transcript/{transcript_id}/get_transcript` | Fetch a finished transcript by id, speaker labelled, with optional raw word-level timings for alignment, search and highlighting. | query: raw; responses: 200, 403, 404, 409, 422, 500 | Get Transcription |
+| `POST /api/v1/bots/{bot_id}/transcribe` | Run transcription on a bot's recording using Deepgram, AssemblyAI, Sarvam, Interfaze (formerly JigsawStack), Smallest AI or the MeetStream engine, with per-provider options. | body: **provider** + 1 optional; responses: 200 | Transcribe |
+| `GET /api/v1/bots/{bot_id}/transcriptions` | List every transcription job for a bot, with the provider used and its status, so you can pick up the finished transcript. | responses: 200 | Transcriptions |
+| `GET /api/v1/bots/{bot_id}/get_transcript` | Fetch the first transcript created for a bot by its bot ID, without looking up the transcript ID first. | query: raw; responses: 200, 403, 404, 409, 422, 500 | Get Transcript by Bot ID |
+
+## Calendar
+
+| Method and path | What it does | Request | Docs |
+|---|---|---|---|
+| `POST /api/v1/calendar/create_calendar` | Connect a Google Calendar so MeetStream can read its events and send bots to the meetings on it automatically. | body: **google_client_id**, **google_client_secret**, **google_refresh_token** + 1 optional; responses: 200 | Create Calendar |
+| `DELETE /api/v1/calendar/disconnect` | Disconnect a calendar account. | body: provider, account_id, purge_events; query: account_id, provider, purge_events; responses: 200, 400, 404, 409 | Disconnect Calendar |
+| `GET /api/v1/calendar/calendars` | List the calendars on every connected Google and Outlook account, so you can show them in your own settings screen. | query: account_id, provider; responses: 200, 400, 404 | Get Calendars |
+| `GET /api/v1/calendar/connections` | List the Google and Outlook accounts connected for calendar sync, with the status of each. | query: cursor, limit; responses: 200, 400 | List Calendar Connections |
+| `GET /api/v1/calendar/connections/{provider}/{account_id}` | Get one connected calendar account by provider and email address. | responses: 200, 400, 404 | Get Calendar Connection |
+| `DELETE /api/v1/calendar/connections/{provider}/{account_id}` | Disconnect one calendar account, and by default delete its synced events and the bots scheduled from them. | query: purge_events; responses: 200, 400, 404 | Delete Calendar Connection |
+| `POST /api/v1/calendar/schedule/{event_id}` | Schedule a bot for one calendar event so it joins that meeting automatically when it starts. | responses: 200 | Schedule Event |
+| `DELETE /api/v1/calendar/schedule/{event_id}` | Cancel the bot scheduled for a single calendar event, leaving the rest of that calendar's auto-scheduling untouched. | responses: 200 | Remove Schedule Event |
+| `GET /api/v1/calendar/events` | Fetch the synced events for a connected calendar, including each meeting link and whether a bot is already scheduled for it. | responses: 200 | Fetch/Sync Events |
+| `POST /api/v1/calendar/auto-schedule/enable` | Turn on automatic scheduling so a bot joins every eligible meeting on a connected calendar without a call per event. | body: default_bot_config; responses: 200 | Setup Cron |
+| `POST /api/v1/calendar/auto-schedule/disable` | Turn off automatic scheduling for a connected calendar. | responses: 200 | Disable Cron |
+| `GET /api/v1/calendar/auto-schedule/settings` | Returns whether calendar auto-scheduling is enabled and the default bot config used for automatically scheduled bots. | responses: 200 | Get Auto-Schedule Settings |
+| `GET /api/v1/calendar/scheduled_bots` | Returns all bots with a scheduled join time in the future - both join_at bots and calendar-scheduled bots. | query: limit; responses: 200 | List Scheduled Bots |
+| `POST /api/v1/calendar/create_outlook_calendar` | Connect an Outlook / Microsoft 365 calendar using an Azure app registration's refresh-token flow. | body: **microsoft_client_id**, **microsoft_client_secret**, **microsoft_refresh_token** + 1 optional; responses: 200 | Create Outlook Calendar |
+
+## Google signed-in bots
+
+| Method and path | What it does | Request | Docs |
+|---|---|---|---|
+| `POST /api/v1/google-login-domains` | Register a Google Workspace domain so signed-in bots can authenticate with accounts on it and skip the Google Meet lobby. | body: **sso_workspace_domain** + 2 optional; responses: 200 | Create Google Domain |
+| `GET /api/v1/google-login-domains` | List the Google Workspace domains registered for signed-in bots in your workspace, with the status of each. | responses: 200 | List Google Domains |
+| `GET /api/v1/google-login-domains/{domain}` | Get the stored configuration for one registered Google Workspace domain used by signed-in bots. | responses: 200 | Get Google Domain |
+| `PATCH /api/v1/google-login-domains/{domain}` | Update a registered Google Workspace domain used by signed-in bots, for example to change its credentials or status. | responses: 200 | Update Google Domain |
+| `DELETE /api/v1/google-login-domains/{domain}` | Remove a Google Workspace domain from signed-in bots, so bots can no longer authenticate with accounts on that domain. | responses: 200 | Delete Google Domain |
+| `POST /api/v1/google-logins` | A Google login is a bot account in your own dedicated Google Workspace that MeetStream signs in as, so a Google Meet bot joins as a named, signed-in participant instead of a guest. | body: **domain**, **email**, **sso_private_key_pem**, **sso_cert_pem** + 1 optional; responses: 200 | Create Google Login |
+| `GET /api/v1/google-logins` | List the Google accounts available to signed-in bots in your workspace, with the status of each login. | query: domain; responses: 200 | List Google Logins |
+| `GET /api/v1/google-logins/{login_id}` | Get one Google login used by signed-in bots. | query: domain; responses: 200, 400, 403, 404 | Get Google Login |
+| `PATCH /api/v1/google-logins/{login_id}` | Update a stored Google login used by signed-in bots, for example to rotate the credentials behind it. | body: **domain** + 3 optional; responses: 200 | Update Google Login |
+| `DELETE /api/v1/google-logins/{login_id}` | Delete a stored Google login so bots stop signing in with that account on Google Meet. | query: domain; responses: 200 | Delete Google Login |
+
+## Teams signed-in bots
+
+| Method and path | What it does | Request | Docs |
+|---|---|---|---|
+| `POST /api/v1/teams-login-domains` | Register the Microsoft 365 domain your Teams bot accounts sign in with. | body: **domain** + 2 optional; responses: 201, 400 | Create Teams Domain |
+| `GET /api/v1/teams-login-domains` | List the Microsoft 365 domains registered for signed-in Teams bots, with how many accounts each has and how many are active. | responses: 200 | List Teams Domains |
+| `GET /api/v1/teams-login-domains/{domain}` | Get one registered Teams login domain, including each of its bot accounts and whether it is currently in use. | responses: 200, 404 | Get Teams Domain |
+| `PATCH /api/v1/teams-login-domains/{domain}` | Rename a registered Teams login domain or change its login mode. | body: name, login_mode; responses: 200, 404 | Update Teams Domain |
+| `DELETE /api/v1/teams-login-domains/{domain}` | Remove a Teams login domain and every bot account registered under it. | responses: 200, 404 | Delete Teams Domain |
+| `POST /api/v1/teams-logins` | Register a Microsoft 365 bot account for signed-in Teams joins. | body: **domain**, **email**, **password** + 1 optional; responses: 201, 400 | Create Teams Login |
+| `GET /api/v1/teams-logins` | List the bot accounts registered under a Teams login domain, with whether each is active and currently in use. | query: domain; responses: 200, 400, 404 | List Teams Logins |
+| `GET /api/v1/teams-logins/{login_id}` | Get one registered Teams bot account, including its lease status and the result of its last sign-in. | responses: 200, 404 | Get Teams Login |
+| `PATCH /api/v1/teams-logins/{login_id}` | Rotate a Teams bot account's password or turn the account on or off. | body: password, is_active; responses: 200, 404 | Update Teams Login |
+| `DELETE /api/v1/teams-logins/{login_id}` | Delete a registered Teams bot account so signed-in Teams bots stop using it. | responses: 200, 404 | Delete Teams Login |
+
+## MIA voice agents
+
+| Method and path | What it does | Request | Docs |
+|---|---|---|---|
+| `POST /api/v1/mia` | For more information on customizing the payload, please refer to [MIA Configurations](https://docs.meetstream.ai/guides/mia/mia-custom-configurations) in our guides. | body: **agent_name**, **mode**, **model** + 6 optional; responses: 201, 400 | Create Agent Config |
+| `PUT /api/v1/mia` | Update an in-meeting voice agent's configuration: its model, voice, transcriber, prompt, tools and interruption handling. | body: **agent_config_id** + 7 optional; responses: 200 | Update Agent Config |
+| `GET /api/v1/mia` | List the voice agent configurations in your workspace, with the model, voice, transcriber and tool settings of each. | responses: 200 | Get Agent Configs |
+| `DELETE /api/v1/mia` | Delete a voice agent configuration by id. | query: agent_config_id; responses: 200 | Delete Agent Config |
+| `POST /api/v1/bots/{bot_id}/update_mia` | Update a running MIA voice agent mid-call: its prompt variables, system prompt or wake words. | body: agent_config_params, system_prompt, wake_word_enabled, wake_words, wait_for_ack; responses: 200, 400, 403, 404, 409, 429, 503 | Update Live Agent |
+
+## Billing
+
+| Method and path | What it does | Request | Docs |
+|---|---|---|---|
+| `GET /api/v1/billing/balance` | Available for all accounts. | responses: 200, 403, 404, 500 | Get Balance |
+
+## Guide-only routes
+
+Public routes that are in the guides but not in the API spec.
+
+| Method and path | What it does | Docs |
+|---|---|---|
+| `POST /api/v1/zoom/oauth/apps` | Register a Zoom OAuth app (client ID, client secret, webhook secret); returns a zoa_ id. Secrets are not returned later. | https://docs.meetstream.ai/guides/app-integrations/zoom-oauth-meeting-bots |
+| `GET /api/v1/zoom/oauth/apps` | List registered Zoom OAuth apps. | https://docs.meetstream.ai/guides/app-integrations/zoom-oauth-meeting-bots |
+| `GET /api/v1/zoom/oauth/apps/{app_id}` | Get one Zoom OAuth app. | https://docs.meetstream.ai/guides/app-integrations/zoom-oauth-meeting-bots |
+| `DELETE /api/v1/zoom/oauth/apps/{app_id}` | Delete a Zoom OAuth app (delete its credentials first). | https://docs.meetstream.ai/guides/app-integrations/zoom-oauth-meeting-bots |
+| `PATCH /api/v1/zoom/oauth/apps/{app_id}` | Update a Zoom OAuth app, for example its rtms block for Meeting Direct Connect. | https://docs.meetstream.ai/guides/app-integrations/zoom-meeting-direct-connect |
+| `GET /api/v1/zoom/oauth/authorize-url` | Build the Zoom authorization URL (zoom_oauth_app_id, redirect_uri). | https://docs.meetstream.ai/guides/app-integrations/zoom-oauth-meeting-bots |
+| `POST /api/v1/zoom/oauth/credentials` | Create a Zoom credential from an authorization_code (MeetStream-managed) or an access_token_callback_url (customer-managed); returns a zoc_ id. Also served as /zoom/oauth/connections. | https://docs.meetstream.ai/guides/app-integrations/zoom-oauth-meeting-bots |
+| `GET /api/v1/zoom/oauth/credentials` | List Zoom credentials for an app (zoom_oauth_app_id). | https://docs.meetstream.ai/guides/app-integrations/zoom-oauth-meeting-bots |
+| `DELETE /api/v1/zoom/oauth/credentials/{credential_id}` | Revoke a Zoom credential at Zoom and delete its meeting mappings. | https://docs.meetstream.ai/guides/app-integrations/zoom-oauth-meeting-bots |
+| `POST /api/v1/zoom/oauth/credentials/{credential_id}/sync-meetings` | Map the user's PMI and upcoming scheduled meetings to this credential. | https://docs.meetstream.ai/guides/app-integrations/zoom-oauth-meeting-bots |
+| `GET /api/v1/zoom/meetings-to-credentials` | List meeting-to-credential mappings (meeting_id, credential_id, oauth_app_id, is_pmi). | https://docs.meetstream.ai/guides/app-integrations/zoom-oauth-meeting-bots |
+| `POST /api/v1/meeting_direct_connect` | Start a Zoom Meeting Direct Connect (RTMS) session with no bot (zoom_rtms block). US region; enabled per account. | https://docs.meetstream.ai/guides/app-integrations/zoom-meeting-direct-connect |
+| `GET /api/v1/meeting_direct_connect/{id}` | Get a Direct Connect session: status, status_changes, recordings. | https://docs.meetstream.ai/guides/app-integrations/zoom-meeting-direct-connect |
+| `POST /api/v1/meeting_direct_connect/{id}/leave` | End a Direct Connect session (idempotent). | https://docs.meetstream.ai/guides/app-integrations/zoom-meeting-direct-connect |
+| `GET /api/v1/calendar/get_events` | Return calendar events already synced, without calling the calendar provider. | https://docs.meetstream.ai/guides/calendar-integrations/google-calendar-oauth-setup |
+
+## Retired routes
+
+| Method and path | Status | Note |
+|---|---|---|
+| `GET /api/v1/zoom/zak-token` | 410 | Retired 15 Sep 2026; send zoom.zak_url (a token URL you host) on create_bot. |
+| `GET /api/v1/zoom/obf-token` | 410 | Retired 15 Sep 2026; send zoom.obf_url (a token URL you host) on create_bot. |
+
+## Dashboard only, no API
+
+| What | Note | Docs |
+|---|---|---|
+| Custom storage destinations (S3, OSS, R2) | Configure in the dashboard; pass storage_id on create_bot. | https://docs.meetstream.ai/guides/features/custom-storage-configurations/overview |
+| Workspace webhook endpoints and their signing secrets | Configure > Webhooks; the secret is shown once. | https://docs.meetstream.ai/guides/webhooks/workspace-webhooks |
+| API keys | Created by the dashboard, or by meetstream login / MCP sign-in. | https://docs.meetstream.ai/guides/get-started/dashboard-setup |
