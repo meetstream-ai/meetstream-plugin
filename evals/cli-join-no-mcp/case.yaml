@@ -4,7 +4,7 @@ description: "meetstream CLI wrappers (MS-2371, 23 Nov 2026): with no MCP, a ter
 tags: [cli, routing]
 runs: 1
 execution:
-  prompt: "I don't use the MeetStream MCP. Give me the terminal commands to send a bot to https://meet.google.com/abc-defg-hij now and get the transcript after the call."
+  prompt: "I don't use the MeetStream MCP. Give me the terminal commands to send a bot to https://meet.google.com/qhv-rnzw-ktp now and get the transcript after the call."
   max_turns: 8
   allowed_tools: [Read, Glob, Grep, Skill]
 graders:

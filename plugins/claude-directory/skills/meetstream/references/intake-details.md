@@ -50,7 +50,7 @@ Overview page: https://docs.meetstream.ai/guides/introduction/integration-paths 
 From a terminal or this agent's shell, with the `meetstream` CLI (the meetstream CLI (to install it, see https://docs.meetstream.ai/build-with-ai/meetstream-cli); `meetstream login` signs in):
 
 ```bash
-meetstream join "https://meet.google.com/abc-defg-hij" -n "Notetaker" -t meetstream --json --no-input
+meetstream join "https://meet.google.com/qhv-rnzw-ktp" -n "Notetaker" -t meetstream --json --no-input
 meetstream transcript <bot-id> --wait --json --no-input
 ```
 
@@ -59,7 +59,7 @@ In app code, the API or the SDKs:
 ```bash
 curl -X POST https://api.meetstream.ai/api/v1/bots/create_bot \
   -H "Authorization: Token YOUR_API_KEY" -H "Content-Type: application/json" \
-  -d '{"meeting_link": "https://meet.google.com/abc-defg-hij", "bot_name": "Notetaker",
+  -d '{"meeting_link": "https://meet.google.com/qhv-rnzw-ktp", "bot_name": "Notetaker",
        "video_required": false, "callback_url": "https://your-server.example/webhook",
        "recording_config": {"transcript": {"provider": {"meetstream": {}}}}}'
 ```

@@ -125,7 +125,7 @@ a server you write yourself, `/audio` and `/control` are simpler.
 
 ## Live video
 
-Not available on meeting bots: live video out of a meeting bot (`live_video_required`) is not implemented: meeting bots ignore it, and it still moves the bot to the larger video compute tier, so do not send it. Live video works only on Zoom Meeting Direct Connect (RTMS) sessions (`setting-up-platforms`).
+Not available on meeting bots: live video out of a meeting bot (`live_video_required`) is not implemented: meeting bots ignore it, and it still moves the bot to the larger video compute tier, so do not send it. Live video works only on Zoom RTMS connection sessions (`setting-up-platforms`).
 
 ## Bot camera stream (WebRTC into the meeting)
 
@@ -220,7 +220,7 @@ Models for the bridge, free to run locally; check each model's license before co
    user run them (Codex, for example, stops background processes at the end of each turn).
 3. Send a bot with both sockets on the same host. From a terminal, with the `meetstream` CLI:
    ```bash
-   meetstream join "https://meet.google.com/abc-defg-hij" -n "Assistant" \
+   meetstream join "https://meet.google.com/qhv-rnzw-ktp" -n "Assistant" \
      --live-audio-ws wss://your-bridge.example/audio \
      --socket-ws wss://your-bridge.example/control --json --no-input
    ```
@@ -228,7 +228,7 @@ Models for the bridge, free to run locally; check each model's license before co
    ```bash
    curl -X POST https://api.meetstream.ai/api/v1/bots/create_bot \
      -H "Authorization: Token YOUR_API_KEY" -H "Content-Type: application/json" \
-     -d '{"meeting_link": "https://meet.google.com/abc-defg-hij", "bot_name": "Assistant",
+     -d '{"meeting_link": "https://meet.google.com/qhv-rnzw-ktp", "bot_name": "Assistant",
           "live_audio_required": {"websocket_url": "wss://your-bridge.example/audio"},
           "socket_connection_url": {"websocket_url": "wss://your-bridge.example/control"}}'
    ```

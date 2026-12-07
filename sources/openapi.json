@@ -3959,7 +3959,7 @@
       "type": "string"
      }
     },
-    "description": "Reserved outbound meeting-video configuration. Google Meet, Zoom and Teams meeting bots accept it but ignore it (no live video is sent, and the bot runs on the larger video tier). Only Zoom Meeting Direct Connect (RTMS) sessions stream live video.",
+    "description": "Reserved outbound meeting-video configuration. Google Meet, Zoom and Teams meeting bots accept it but ignore it (no live video is sent, and the bot runs on the larger video tier). Only Zoom RTMS connection sessions stream live video.",
     "title": "CreateBotRequestLiveVideoRequired"
    },
    "CreateBotRequestBotCameraStream": {
@@ -4794,7 +4794,7 @@
      },
      "live_video_required": {
       "$ref": "#/components/schemas/CreateBotRequestLiveVideoRequired",
-      "description": "Reserved outbound meeting-video configuration. Google Meet, Zoom and Teams meeting bots accept it but ignore it (no live video is sent, and the bot runs on the larger video tier). Only Zoom Meeting Direct Connect (RTMS) sessions stream live video."
+      "description": "Reserved outbound meeting-video configuration. Google Meet, Zoom and Teams meeting bots accept it but ignore it (no live video is sent, and the bot runs on the larger video tier). Only Zoom RTMS connection sessions stream live video."
      },
      "bot_camera_stream": {
       "$ref": "#/components/schemas/CreateBotRequestBotCameraStream",

@@ -149,8 +149,8 @@ POST https://api.meetstream.ai/api/v1/bots/create_bot
 Authorization: Token YOUR_API_KEY
 
 {
-  "meeting_link": "https://meet.google.com/abc-defg-hij",
-  "bot_name": "Acme Notetaker",
+  "meeting_link": "https://meet.google.com/qhv-rnzw-ktp",
+  "bot_name": "MeetStream Notetaker",
   "bot_message": "Hi! I'm an AI notetaker for Acme. Transcript will be emailed after.",
   "bot_image_url": "https://acme-cdn.com/bot-avatar.png",
   "video_required": false,
@@ -179,7 +179,7 @@ A live AI-coach bot for the same meeting might look like:
 
 ```json
 {
-  "meeting_link": "https://meet.google.com/abc-defg-hij",
+  "meeting_link": "https://meet.google.com/qhv-rnzw-ktp",
   "bot_name": "Sales Coach",
   "video_required": false,
   "callback_url": "https://api.acme.com/webhooks/meetstream",

@@ -40,7 +40,7 @@ Walk the user through these questions in order. Each answer pins down one field 
 
 ```
 Q1.1: What should the bot be called inside the meeting? [REQUIRED]
-      └─→ "bot_name": "Acme Notetaker"     (visible to all participants)
+      └─→ "bot_name": "MeetStream Notetaker"     (visible to all participants)
 
 Q1.2: Should it post a welcome message in the meeting chat on join?
       ├─ Yes → "bot_message": "Hi! I'm an AI notetaker recording this call."
@@ -102,11 +102,11 @@ Q1.6: Did the user EXPLICITLY ask for per-participant video tracks
 
 ```
 Q2.1: Which platform is the meeting on?
-      ├─ Google Meet → "meeting_link": "https://meet.google.com/abc-defg-hij"
+      ├─ Google Meet → "meeting_link": "https://meet.google.com/qhv-rnzw-ktp"
       │                continue Q2.2 (signed-in?)
       ├─ Microsoft Teams → "meeting_link": "https://teams.microsoft.com/l/meetup-join/..."
       │                    continue Q2.4 (signed-in?)
-      └─ Zoom → "meeting_link": "https://zoom.us/j/123456789?pwd=..."
+      └─ Zoom → "meeting_link": "https://zoom.us/j/95028437166?pwd=..."
                 continue Q2.3 (optional Zoom join type)
 
 Q2.2: (Google Meet) Does the meeting require a signed-in Google identity?

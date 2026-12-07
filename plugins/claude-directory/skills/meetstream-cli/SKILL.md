@@ -66,7 +66,7 @@ The same flow from the terminal (track 1a):
 
 ```bash
 meetstream bots list --json --no-input                                  # reuse a bot already in this meeting
-meetstream join "<meeting-url>" -n "Acme Notetaker" -t meetstream --json --no-input   # prints the bot_id
+meetstream join "<meeting-url>" -n "MeetStream Notetaker" -t meetstream --json --no-input   # prints the bot_id
 meetstream bots status <bot-id> --json --no-input                       # --watch polls every 5 seconds
 meetstream transcript <bot-id> --wait --json --no-input                 # exit 3 = not ready, 4 = transcript failed
 meetstream recordings <bot-id> --json --no-input                        # audio and video links
@@ -94,7 +94,7 @@ In the meeting: `meetstream bots say <bot-id> "<message>"`, `meetstream bots han
 
 Ask for the meeting link if the user has not given one. Sensible defaults:
 
-- `bot_name` - something recognisable to the humans in the call, e.g. "Acme Notetaker".
+- `bot_name` - something recognisable to the humans in the call, e.g. "MeetStream Notetaker".
   Never leave this blank; a bot with no name looks like an intruder.
 - `record_video` - default off. Turn it on only if the user explicitly asks for video,
   since it takes longer to process and transcripts, summaries and speaker timelines all

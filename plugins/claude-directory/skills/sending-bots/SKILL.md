@@ -29,7 +29,7 @@ wording) are in the `meetstream` router.
 curl -X POST https://api.meetstream.ai/api/v1/bots/create_bot \
   -H "Authorization: Token YOUR_API_KEY" -H "Content-Type: application/json" \
   -H "Idempotency-Key: $(uuidgen)" \
-  -d '{"meeting_link": "https://meet.google.com/abc-defg-hij", "bot_name": "Acme Notetaker",
+  -d '{"meeting_link": "https://meet.google.com/qhv-rnzw-ktp", "bot_name": "MeetStream Notetaker",
        "video_required": false, "callback_url": "https://your-server.example/webhook",
        "recording_config": {"transcript": {"provider": {"meetstream": {}}}}}'
 ```
@@ -37,13 +37,13 @@ curl -X POST https://api.meetstream.ai/api/v1/bots/create_bot \
 ```ts
 import { MeetStream } from '@meetstream/sdk';            // npm install @meetstream/sdk
 const ms = new MeetStream();                               // takes your API key from the app's environment
-const bot = await ms.bots.create({ meeting_link, bot_name: 'Acme Notetaker', video_required: false });
+const bot = await ms.bots.create({ meeting_link, bot_name: 'MeetStream Notetaker', video_required: false });
 ```
 
 ```python
 from meetstream import MeetStream                          # pip install meetstream-sdk
 ms = MeetStream()
-bot = ms.bots.create({"meeting_link": meeting_link, "bot_name": "Acme Notetaker", "video_required": False})
+bot = ms.bots.create({"meeting_link": meeting_link, "bot_name": "MeetStream Notetaker", "video_required": False})
 ```
 
 The response is 201 `{"bot_id", "transcript_id", "meeting_url", "status"}`. Keep `bot_id`. A
@@ -116,7 +116,7 @@ Every live command needs the bot `InMeeting`. Before admission they return 409, 
 | Change a live voice agent | `POST /api/v1/bots/{bot_id}/update_mia` | `building-voice-agents` |
 
 Chat log after the call (`get_chats`) and live chat events: `getting-transcripts-and-media` and
-`handling-webhooks`. Zoom Direct Connect sessions and WhatsApp bots are receive-only for most of
+`handling-webhooks`. Zoom RTMS sessions and WhatsApp bots are receive-only for most of
 these (400). Guides: https://docs.meetstream.ai/guides/features/chat-and-visuals ,
 https://docs.meetstream.ai/guides/features/pause-resume-recording ,
 https://docs.meetstream.ai/guides/features/raise-lower-hand

@@ -148,7 +148,7 @@ Source: https://docs.meetstream.ai/guides/transcription-recordings/live-transcri
 
 **Not live**
 
-- live_video_required is accepted but ignored by every meeting bot, and it moves the bot to the larger video tier (code): do not send it. Only Zoom Meeting Direct Connect (RTMS) sessions stream video.
+- live_video_required is accepted but ignored by every meeting bot, and it moves the bot to the larger video tier (code): do not send it. Only Zoom RTMS connection sessions stream video.
 - Per-participant audio and video are files after the call.
 
 Sources: https://docs.meetstream.ai/guides/websockets/real-time-audio-streaming, https://docs.meetstream.ai/guides/websockets/meeting-control-patterns

@@ -13,7 +13,7 @@ Bot joins, records audio, transcript fetched post-meeting.
 ```json
 POST /bots/create_bot
 {
-  "meeting_link": "https://zoom.us/j/123456789",
+  "meeting_link": "https://zoom.us/j/95028437166",
   "bot_name": "Recorder",
   "video_required": false,
   "callback_url": "https://your-server.com/webhook",

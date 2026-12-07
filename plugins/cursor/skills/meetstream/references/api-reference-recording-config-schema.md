@@ -297,4 +297,4 @@ Decoder implementations in Python / Node.js / Go / Java: https://docs.meetstream
 
 ## Live video (not available on meeting bots)
 
-`live_video_required` is accepted but ignored by Google Meet, Zoom and Teams bots, and it still moves the bot to the larger video compute tier, so do not send it. Record video (`video_required: true`) and fetch it after the call. Live video frames exist only on Zoom Meeting Direct Connect (RTMS) sessions.
+`live_video_required` is accepted but ignored by Google Meet, Zoom and Teams bots, and it still moves the bot to the larger video compute tier, so do not send it. Record video (`video_required: true`) and fetch it after the call. Live video frames exist only on Zoom RTMS connection sessions.

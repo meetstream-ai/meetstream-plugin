@@ -34,7 +34,7 @@ bot. Do not add a voice agent unless the user asks for one.
    curl -X POST https://api.meetstream.ai/api/v1/bots/create_bot \
      -H "Authorization: Token YOUR_API_KEY" -H "Content-Type: application/json" \
      -H "Idempotency-Key: meeting-sync-1234" \
-     -d '{"meeting_link": "https://meet.google.com/abc-defg-hij", "bot_name": "Acme Notetaker",
+     -d '{"meeting_link": "https://meet.google.com/qhv-rnzw-ktp", "bot_name": "MeetStream Notetaker",
           "video_required": false,
           "callback_url": "https://api.your-saas.example/meetstream/webhook",
           "custom_attributes": {"tenant_id": "cus_8842", "user_id": "u_17"},

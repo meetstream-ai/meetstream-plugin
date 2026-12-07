@@ -27,7 +27,7 @@ After `login` in a terminal, the CLI offers to connect a calendar (`--no-calenda
 
 ### W2 · Recording bot, transcript after the call (track 1a)
 ```bash
-meetstream join https://meet.google.com/abc-defg-hij -n "Notetaker" -t meetstream --json
+meetstream join https://meet.google.com/qhv-rnzw-ktp -n "Notetaker" -t meetstream --json
 meetstream bots status <bot-id> --watch --json      # successive status values
 meetstream transcript <bot-id> --wait --json        # exit 3 while pending, 4 if it failed
 meetstream recordings <bot-id> --json               # audio and video links
