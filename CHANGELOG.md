@@ -2,6 +2,11 @@
 
 All notable changes to the MeetStream Claude Code plugin.
 
+## [3.5.4] - 2026-12-07
+
+### Changed
+- Reworded the Recall migration skill.
+
 ## [3.5.3] - 2026-12-07
 
 MeetStream's own sample data in every skill and eval.
