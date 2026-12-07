@@ -102,7 +102,7 @@ give the tunnel command for the user to run, and do not start it unless the user
 ```bash
 curl -X POST https://api.meetstream.ai/api/v1/bots/create_bot \
   -H "Authorization: Token $MEETSTREAM_API_KEY" -H "Content-Type: application/json" \
-  -d '{"meeting_link": "https://meet.google.com/abc-defg-hij", "bot_name": "Assistant",
+  -d '{"meeting_link": "https://meet.google.com/qhv-rnzw-ktp", "bot_name": "Assistant",
        "live_audio_required": {"websocket_url": "wss://your-bridge.example/audio"},
        "socket_connection_url": {"websocket_url": "wss://your-bridge.example/control"}}'
 ```
@@ -174,7 +174,7 @@ and no CLI: create the config with `POST /api/v1/mia`, then send a bot with only
    ```bash
    curl -X POST https://api.meetstream.ai/api/v1/bots/create_bot \
      -H "Authorization: Token $MEETSTREAM_API_KEY" -H "Content-Type: application/json" \
-     -d '{"meeting_link": "https://meet.google.com/abc-defg-hij", "bot_name": "Assistant", "agent_config_id": "<id>"}'
+     -d '{"meeting_link": "https://meet.google.com/qhv-rnzw-ktp", "bot_name": "Assistant", "agent_config_id": "<id>"}'
    ```
 3. Join the meeting and talk to it. `remove_bot` when done (`POST /api/v1/bots/{bot_id}/remove_bot`;
    an app calls it on Ctrl-C or exit). Commands such as `update_mia`, chat and

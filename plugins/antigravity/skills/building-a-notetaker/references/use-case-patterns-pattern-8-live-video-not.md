@@ -4,7 +4,7 @@
 
 ### Pattern 8: Live video (not available on meeting bots)
 
-Meeting bots on Google Meet, Zoom and Teams do not stream live video: `live_video_required` is accepted but ignored, and it still moves the bot to the larger video compute tier, so do not send it. For video, record it (`video_required: true`) and fetch it after the call, or use per-participant video streams. Live video frames exist only on Zoom Meeting Direct Connect (RTMS) sessions (`setting-up-platforms`).
+Meeting bots on Google Meet, Zoom and Teams do not stream live video: `live_video_required` is accepted but ignored, and it still moves the bot to the larger video compute tier, so do not send it. For video, record it (`video_required: true`) and fetch it after the call, or use per-participant video streams. Live video frames exist only on Zoom RTMS connection sessions (`setting-up-platforms`).
 
 ### Pattern 9: MIA - AI Agent in a Meeting
 

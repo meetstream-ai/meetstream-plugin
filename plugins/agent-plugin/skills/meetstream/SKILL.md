@@ -49,7 +49,7 @@ Agents only on request: bring them in only when the user asks for a voice agent,
 
 | Need | Skill |
 |---|---|
-| Zoom app (OBF, ZAK, review, OAuth bots, Direct Connect), Google Meet lobby, Teams, signed-in bots, WhatsApp | `setting-up-platforms` |
+| Zoom app (OBF, ZAK, review, OAuth bots, Zoom RTMS), Google Meet lobby, Teams, signed-in bots, WhatsApp | `setting-up-platforms` |
 | The `create_bot` config, `automatic_leave`, identity, in-meeting REST actions, remove | `sending-bots` |
 | Webhook handlers, signatures, endings, dedupe, local tunnels | `handling-webhooks` |
 | Transcripts after the call, re-transcribe, recordings, per-participant media, speaker timeline, chat, screenshots | `getting-transcripts-and-media` |

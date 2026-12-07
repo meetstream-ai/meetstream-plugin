@@ -124,8 +124,8 @@ Every API operation, guide-only route and docs page, with the skill that owns it
 | `https://docs.meetstream.ai/guides/app-integrations/zoom-app-production-submission` | setting-up-platforms | yes |
 | `https://docs.meetstream.ai/guides/app-integrations/zoom-authenticated-bots` | setting-up-platforms | yes |
 | `https://docs.meetstream.ai/guides/app-integrations/zoom-marketplace-app-setup` | setting-up-platforms | yes |
-| `https://docs.meetstream.ai/guides/app-integrations/zoom-meeting-direct-connect` | setting-up-platforms | yes |
 | `https://docs.meetstream.ai/guides/app-integrations/zoom-oauth-meeting-bots` | setting-up-platforms | yes |
+| `https://docs.meetstream.ai/guides/app-integrations/zoom-rtms-connection` | setting-up-platforms | yes |
 | `https://docs.meetstream.ai/guides/calendar-integrations/google-calendar-oauth-setup` | scheduling-and-calendars | yes |
 | `https://docs.meetstream.ai/guides/calendar-integrations/outlook-calendar-setup` | scheduling-and-calendars | yes |
 | `https://docs.meetstream.ai/guides/features/automatic-leave-configuration` | sending-bots | yes |

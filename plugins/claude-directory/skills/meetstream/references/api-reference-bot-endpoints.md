@@ -27,7 +27,7 @@ Creates a bot and sends it to a meeting.
 - `custom_attributes` (object) - `additionalProperties: { description: Any type }` in the schema. **Observed behavior:** server may reject non-string values; stringify defensively.
 - `socket_connection_url` (object) - `{ "websocket_url": "wss://..." }` for two-way bot control (Pattern 3).
 - `live_audio_required` (object) - `{ "websocket_url": "wss://..." }` for live raw audio frames (Pattern 7).
-- `live_video_required` (object) - not implemented on meeting bots: accepted, ignored, and it moves the bot to the larger video tier. Do not send it. Only Zoom Meeting Direct Connect (RTMS) sessions stream video.
+- `live_video_required` (object) - not implemented on meeting bots: accepted, ignored, and it moves the bot to the larger video tier. Do not send it. Only Zoom RTMS connection sessions stream video.
 - `live_transcription_required` (object) - `{ "webhook_url": "https://..." }` for live transcript chunks via HTTPS POST. **Not a WebSocket.**
 - `workflow_config_ids` (string[]) - post-meeting workflow IDs.
 - `recording_config` (object) - transcript provider, retention, realtime endpoints (see schema below).

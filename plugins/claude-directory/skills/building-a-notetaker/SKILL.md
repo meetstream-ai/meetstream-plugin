@@ -69,8 +69,8 @@ https://github.com/meetstream-ai/labs."
 curl -X POST https://api.meetstream.ai/api/v1/bots/create_bot \
   -H "Authorization: Token YOUR_API_KEY" -H "Content-Type: application/json" \
   -d '{
-    "meeting_link": "https://meet.google.com/abc-defg-hij",
-    "bot_name": "Acme Notetaker",
+    "meeting_link": "https://meet.google.com/qhv-rnzw-ktp",
+    "bot_name": "MeetStream Notetaker",
     "video_required": false,
     "callback_url": "https://your-app.example/meetstream/webhook",
     "custom_attributes": {"user_id": "u_123"},
@@ -102,7 +102,7 @@ Node (`npm install @meetstream/sdk`):
 import { MeetStream } from '@meetstream/sdk';
 const ms = new MeetStream(); // takes your API key
 const bot = await ms.bots.create({
-  meeting_link, bot_name: 'Acme Notetaker', video_required: false, callback_url,
+  meeting_link, bot_name: 'MeetStream Notetaker', video_required: false, callback_url,
   recording_config: { transcript: { provider: { meetstream: { language: 'en' } } } },
 });
 ```
@@ -112,7 +112,7 @@ Python (`pip install meetstream-sdk`):
 from meetstream import MeetStream
 ms = MeetStream()  # takes your API key
 bot = ms.bots.create({
-    "meeting_link": meeting_link, "bot_name": "Acme Notetaker", "video_required": False,
+    "meeting_link": meeting_link, "bot_name": "MeetStream Notetaker", "video_required": False,
     "callback_url": callback_url,
     "recording_config": {"transcript": {"provider": {"meetstream": {"language": "en"}}}},
 })

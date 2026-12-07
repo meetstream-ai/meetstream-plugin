@@ -6,7 +6,7 @@
 
 **Meeting bots for Zoom, Google Meet and Microsoft Teams: recordings, transcripts and live data from your agent or your app, plus agents that talk in the meeting, on your own stack or hosted.**
 
-[![Plugin Version](https://img.shields.io/badge/plugin-v3.5.2-5C4EFF?style=for-the-badge)](https://github.com/meetstream-ai/meetstream-plugin)
+[![Plugin Version](https://img.shields.io/badge/plugin-v3.5.3-5C4EFF?style=for-the-badge)](https://github.com/meetstream-ai/meetstream-plugin)
 [![Live-Tested](https://img.shields.io/badge/endpoints-live--tested-10B981?style=for-the-badge)](https://github.com/meetstream-ai/meetstream-plugin/commits/main)
 [![MIT License](https://img.shields.io/badge/license-MIT-yellow?style=for-the-badge)](LICENSE)
 [![Get API Key](https://img.shields.io/badge/get%20api%20key-app.meetstream.ai-0EA5E9?style=for-the-badge)](https://app.meetstream.ai/api-keys)
@@ -54,7 +54,7 @@ Overview: [Integration paths](https://docs.meetstream.ai/guides/introduction/int
 #    For your own code, set a key instead: export MEETSTREAM_API_KEY=ms_xxxxx
 
 # 3. Ask
-claude "send a bot to https://meet.google.com/abc-defg-hij and give me notes after the call"
+claude "send a bot to https://meet.google.com/qhv-rnzw-ktp and give me notes after the call"
 ```
 
 The skills give the fastest path first: the shortest working request (curl, Node [`@meetstream/sdk`](https://www.npmjs.com/package/@meetstream/sdk), Python [`meetstream-sdk`](https://pypi.org/project/meetstream-sdk/)), then the options. They teach the API; they do not paste sample apps. For complete example apps, see [Tutorials and Sample Apps](https://docs.meetstream.ai/tutorials/sample-apps) and the [labs repo](https://github.com/meetstream-ai/labs).
@@ -98,7 +98,7 @@ The skills give the fastest path first: the shortest working request (curl, Node
 skills/
 ├── meetstream/                     <- Router (under 200 lines): intake questions, build tracks, route table, hard rules,
 │                                      first-time setup and the generated API references (references/generated/)
-├── setting-up-platforms/           <- Zoom (your Zoom app, OBF or ZAK, review, OAuth bots, Direct Connect), Google Meet lobby,
+├── setting-up-platforms/           <- Zoom (your Zoom app, OBF or ZAK, review, OAuth bots, Zoom RTMS), Google Meet lobby,
 │                                      Teams, signed-in bots, WhatsApp (Beta)
 ├── sending-bots/                   <- The create_bot config, automatic_leave, identity, in-meeting REST actions, remove
 ├── handling-webhooks/              <- Workspace endpoints vs callback_url, signatures, endings, dedupe, poll fallback, local dev

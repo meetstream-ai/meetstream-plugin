@@ -43,16 +43,16 @@ Public routes that are in the guides but not in the API spec.
 | `GET /api/v1/zoom/oauth/apps` | List registered Zoom OAuth apps. | https://docs.meetstream.ai/guides/app-integrations/zoom-oauth-meeting-bots |
 | `GET /api/v1/zoom/oauth/apps/{app_id}` | Get one Zoom OAuth app. | https://docs.meetstream.ai/guides/app-integrations/zoom-oauth-meeting-bots |
 | `DELETE /api/v1/zoom/oauth/apps/{app_id}` | Delete a Zoom OAuth app (delete its credentials first). | https://docs.meetstream.ai/guides/app-integrations/zoom-oauth-meeting-bots |
-| `PATCH /api/v1/zoom/oauth/apps/{app_id}` | Update a Zoom OAuth app, for example its rtms block for Meeting Direct Connect. | https://docs.meetstream.ai/guides/app-integrations/zoom-meeting-direct-connect |
+| `PATCH /api/v1/zoom/oauth/apps/{app_id}` | Update a Zoom OAuth app, for example its rtms block for the Zoom RTMS connection. | https://docs.meetstream.ai/guides/app-integrations/zoom-rtms-connection |
 | `GET /api/v1/zoom/oauth/authorize-url` | Build the Zoom authorization URL (zoom_oauth_app_id, redirect_uri). | https://docs.meetstream.ai/guides/app-integrations/zoom-oauth-meeting-bots |
 | `POST /api/v1/zoom/oauth/credentials` | Create a Zoom credential from an authorization_code (MeetStream-managed) or an access_token_callback_url (customer-managed); returns a zoc_ id. Also served as /zoom/oauth/connections. | https://docs.meetstream.ai/guides/app-integrations/zoom-oauth-meeting-bots |
 | `GET /api/v1/zoom/oauth/credentials` | List Zoom credentials for an app (zoom_oauth_app_id). | https://docs.meetstream.ai/guides/app-integrations/zoom-oauth-meeting-bots |
 | `DELETE /api/v1/zoom/oauth/credentials/{credential_id}` | Revoke a Zoom credential at Zoom and delete its meeting mappings. | https://docs.meetstream.ai/guides/app-integrations/zoom-oauth-meeting-bots |
 | `POST /api/v1/zoom/oauth/credentials/{credential_id}/sync-meetings` | Map the user's PMI and upcoming scheduled meetings to this credential. | https://docs.meetstream.ai/guides/app-integrations/zoom-oauth-meeting-bots |
 | `GET /api/v1/zoom/meetings-to-credentials` | List meeting-to-credential mappings (meeting_id, credential_id, oauth_app_id, is_pmi). | https://docs.meetstream.ai/guides/app-integrations/zoom-oauth-meeting-bots |
-| `POST /api/v1/meeting_direct_connect` | Start a Zoom Meeting Direct Connect (RTMS) session with no bot (zoom_rtms block). US region; enabled per account. | https://docs.meetstream.ai/guides/app-integrations/zoom-meeting-direct-connect |
-| `GET /api/v1/meeting_direct_connect/{id}` | Get a Direct Connect session: status, status_changes, recordings. | https://docs.meetstream.ai/guides/app-integrations/zoom-meeting-direct-connect |
-| `POST /api/v1/meeting_direct_connect/{id}/leave` | End a Direct Connect session (idempotent). | https://docs.meetstream.ai/guides/app-integrations/zoom-meeting-direct-connect |
+| `POST /api/v1/meeting_direct_connect` | Start a Zoom RTMS connection session with no bot (zoom_rtms block). US region; enabled per account. | https://docs.meetstream.ai/guides/app-integrations/zoom-rtms-connection |
+| `GET /api/v1/meeting_direct_connect/{id}` | Get a Zoom RTMS session: status, status_changes, recordings. | https://docs.meetstream.ai/guides/app-integrations/zoom-rtms-connection |
+| `POST /api/v1/meeting_direct_connect/{id}/leave` | End a Zoom RTMS session (idempotent). | https://docs.meetstream.ai/guides/app-integrations/zoom-rtms-connection |
 | `GET /api/v1/calendar/get_events` | Return calendar events already synced, without calling the calendar provider. | https://docs.meetstream.ai/guides/calendar-integrations/google-calendar-oauth-setup |
 
 ## Retired routes

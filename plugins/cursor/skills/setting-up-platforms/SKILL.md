@@ -7,7 +7,7 @@ description: >
   "the host has to admit it", "recording permission", "Zoom setup", "do I need a Zoom app", "OBF",
   "use_own_app", "signed-in bots", "the bot shows as guest", "Teams lobby",
   "meeting access is restricted", "sign in required", "WhatsApp", "webinar", "Zoom app
-  review", "Zoom OAuth app", "record Zoom without a bot" (Direct Connect, RTMS), or hits a
+  review", "Zoom OAuth app", "record Zoom without a bot" (Zoom RTMS), or hits a
   platform-specific failure rather than an API error. Formerly platform-setup.
 ---
 
@@ -148,7 +148,7 @@ recording prompt. All REST, `Authorization: Token <key>`:
 
 Guide: https://docs.meetstream.ai/guides/app-integrations/zoom-oauth-meeting-bots
 
-### Zoom Meeting Direct Connect (RTMS, no bot in the meeting)
+### Zoom RTMS connection (no bot in the meeting)
 
 Zoom's Realtime Media Streams send the meeting's audio, video, screen share, transcript and
 join/leave events to MeetStream through your Zoom app; no participant joins. A session is a bot
@@ -169,7 +169,7 @@ events; US execution region only.
   `meeting_captions` only. `live_video_required.websocket_url` streams H.264 here (the only place
   it works; meeting bots ignore it). `callback_url` deliveries are unsigned, as for bots.
 
-Guide: https://docs.meetstream.ai/guides/app-integrations/zoom-meeting-direct-connect
+Guide: https://docs.meetstream.ai/guides/app-integrations/zoom-rtms-connection
 
 ## Google Meet
 

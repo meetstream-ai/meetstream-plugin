@@ -2,6 +2,16 @@
 
 All notable changes to the MeetStream Claude Code plugin.
 
+## [3.5.3] - 2026-12-07
+
+MeetStream's own sample data in every skill and eval.
+
+### Changed
+- Sample Google Meet link is now `https://meet.google.com/qhv-rnzw-ktp` (was `abc-defg-hij`).
+- Sample Zoom link is now `https://zoom.us/j/95028437166` (was `123456789`).
+- Sample bot name is now "MeetStream Notetaker" (was "Acme Notetaker").
+- "Zoom Meeting Direct Connect" is now called "Zoom RTMS connection". The docs guide moved to `https://docs.meetstream.ai/guides/app-integrations/zoom-rtms-connection` (the old URL redirects). The API path `/api/v1/meeting_direct_connect` does not change.
+
 ## [3.5.2] - 2026-12-03
 
 Store listings (MS-2553).
@@ -83,7 +93,7 @@ Skills restructured into a short router plus need-based builder skills (MS-2476,
 - `evals/check_descriptions.py` and the Claude Directory rules in `scripts/build_stores.py` follow the content to the new skill names, with the same intent.
 
 ### Added
-- Content for the docs that the owning skills did not mention: Zoom OAuth meeting bots (app registry, credentials, meeting mapping), Zoom Meeting Direct Connect (RTMS), Zoom app review, Google Meet lobby admission, transcript fetch and re-run, provider and language pages, participants and the unified speaker timeline, chat and visuals, pause and resume, `join_at` and `calendar/get_events`, `calendar_email`, custom storage per provider, retention and usage, deduplication and idempotency, workspaces and the API Playground, and the docs-for-agents pages.
+- Content for the docs that the owning skills did not mention: Zoom OAuth meeting bots (app registry, credentials, meeting mapping), Zoom RTMS connection, Zoom app review, Google Meet lobby admission, transcript fetch and re-run, provider and language pages, participants and the unified speaker timeline, chat and visuals, pause and resume, `join_at` and `calendar/get_events`, `calendar_email`, custom storage per provider, retention and usage, deduplication and idempotency, workspaces and the API Playground, and the docs-for-agents pages.
 - Reference files over 100 lines start with a Contents list. Every `SKILL.md` is under 500 lines, so the Agent Plugins build no longer splits any skill.
 
 ## [3.3.1] - 2026-11-25
