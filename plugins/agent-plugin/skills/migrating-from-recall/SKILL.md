@@ -2,8 +2,8 @@
 name: migrating-from-recall
 description: >
   Migrate an existing Recall.ai integration to MeetStream - rewrite base URLs,
-  endpoints, request fields, and webhook handlers. MeetStream is essentially
-  one-to-one with Recall, at a lower price.
+  endpoints, request fields, and webhook handlers. The migration kit maps Recall
+  calls to their MeetStream equivalents and flags what needs review.
   Use when the user says "migrate from Recall", "move off recall.ai", "switch from
   Recall to MeetStream", "port my Recall bot", "Recall alternative migration", or
   points you at a codebase that calls recall.ai. Offers an automated CLI path and a
@@ -13,7 +13,7 @@ description: >
 
 # Migrate from Recall.ai → MeetStream
 
-MeetStream is a near drop-in replacement for Recall.ai at a lower price point. The migration is essentially **1:1**.
+The MeetStream migration kit maps Recall request fields, endpoints and webhook events to their MeetStream equivalents and rewrites the calls. It flags anything without a direct mapping for review. MeetStream is priced lower.
 
 Pick the path that fits the user.
 
@@ -48,7 +48,7 @@ Apply these mappings. For full field-level detail, read `skills/meetstream/refer
 | Recall | MeetStream |
 | ------ | ---------- |
 | `https://{region}.recall.ai` / `api.recall.ai` | `https://api.meetstream.ai/api/v1` |
-| `Authorization: Token <key>` | `Authorization: Token <key>` (same scheme) |
+| `Authorization: Token <key>` | `Authorization: Token <key>` (no change needed) |
 
 **Endpoints**
 
@@ -63,7 +63,7 @@ Apply these mappings. For full field-level detail, read `skills/meetstream/refer
 | `GET /bot/{id}/transcript/` | `GET /transcript/{transcript_id}/get_transcript` | **Uses `transcript_id`, not `bot_id`** - resolve via the create_bot response or `/bots/{id}/transcriptions` |
 | `POST /bot/{id}/send_chat_message/` | `POST /bots/{id}/send_message` | body `{ "message": "..." }`; drop `to`/`pin` |
 | `POST /bot/{id}/output_video/` | `POST /bots/{id}/send_image` | public `img_url` (not base64) |
-| `POST /bot/{id}/pause_recording/` · `resume_recording/` | `POST /bots/{id}/pause_recording` · `resume_recording` | **1:1** - empty body |
+| `POST /bot/{id}/pause_recording/` · `resume_recording/` | `POST /bots/{id}/pause_recording` · `resume_recording` | direct mapping, empty body |
 | `POST /webhook/` (global) | `callback_url` on `create_bot` | webhooks are per-bot |
 
 **Request fields (on create_bot)**
@@ -118,7 +118,7 @@ do not promise a region.
 
 ## What to tell the client
 
-MeetStream matches Recall on the core bot lifecycle, recording, per-participant streams, real-time audio/transcript, chat + image output, calendar (Google + Outlook), scheduling, signed-in bots, retention, and **pause/resume recording**. Same auth scheme, near-identical endpoints, lower price.
+MeetStream has its own API for the core bot lifecycle, recording, per-participant streams, real-time audio/transcript, chat + image output, calendar (Google + Outlook), scheduling, signed-in bots, retention, and **pause/resume recording**. The migration kit maps each Recall call to its MeetStream equivalent and lists what needs review. MeetStream is priced lower.
 
 ## Latest docs
 
