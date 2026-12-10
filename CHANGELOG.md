@@ -2,6 +2,13 @@
 
 All notable changes to the MeetStream Claude Code plugin.
 
+## [3.5.5] - 2026-12-10
+
+Zoom RTMS routes (MS-2671).
+
+### Changed
+- The plugin now uses `/api/v1/zoom_rtms` for Zoom RTMS connection sessions: `POST /api/v1/zoom_rtms` starts one, `GET /api/v1/zoom_rtms/{bot_id}` reads it and `POST /api/v1/zoom_rtms/{bot_id}/leave` ends it, as in the docs and SDK 1.6.0. This replaces the 3.5.3 note that the old API path did not change.
+
 ## [3.5.4] - 2026-12-07
 
 ### Changed

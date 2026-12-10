@@ -48,7 +48,7 @@
   ],
   "guide_routes": [
     [
-      "/zoom/|meeting_direct_connect",
+      "/zoom/|/zoom_rtms",
       "setting-up-platforms"
     ],
     [

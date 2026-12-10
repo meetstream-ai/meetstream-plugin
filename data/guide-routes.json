@@ -69,19 +69,19 @@
     },
     {
       "method": "POST",
-      "path": "/api/v1/meeting_direct_connect",
+      "path": "/api/v1/zoom_rtms",
       "summary": "Start a Zoom RTMS connection session with no bot (zoom_rtms block). US region; enabled per account.",
       "source": "https://docs.meetstream.ai/guides/app-integrations/zoom-rtms-connection"
     },
     {
       "method": "GET",
-      "path": "/api/v1/meeting_direct_connect/{id}",
+      "path": "/api/v1/zoom_rtms/{bot_id}",
       "summary": "Get a Zoom RTMS session: status, status_changes, recordings.",
       "source": "https://docs.meetstream.ai/guides/app-integrations/zoom-rtms-connection"
     },
     {
       "method": "POST",
-      "path": "/api/v1/meeting_direct_connect/{id}/leave",
+      "path": "/api/v1/zoom_rtms/{bot_id}/leave",
       "summary": "End a Zoom RTMS session (idempotent).",
       "source": "https://docs.meetstream.ai/guides/app-integrations/zoom-rtms-connection"
     },

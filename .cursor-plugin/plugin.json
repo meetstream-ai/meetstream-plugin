@@ -2,7 +2,7 @@
   "$schema": "https://cursor.com/schemas/cursor-plugin/plugin.json",
   "name": "meetstream",
   "displayName": "MeetStream",
-  "version": "3.5.4",
+  "version": "3.5.5",
   "description": "Send a bot into any Zoom, Google Meet or Microsoft Teams call from your agent. Get the recording, speaker-labelled transcripts live or after the call, chat and participants, and run voice agents that listen and speak in the meeting. Sign in once in the browser, no API keys to copy.",
   "author": {
     "name": "MeetStream",

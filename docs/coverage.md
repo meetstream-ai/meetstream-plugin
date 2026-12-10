@@ -96,9 +96,9 @@ Every API operation, guide-only route and docs page, with the skill that owns it
 | `DELETE /api/v1/zoom/oauth/credentials/{credential_id}` | setting-up-platforms | yes |
 | `POST /api/v1/zoom/oauth/credentials/{credential_id}/sync-meetings` | setting-up-platforms | yes |
 | `GET /api/v1/zoom/meetings-to-credentials` | setting-up-platforms | yes |
-| `POST /api/v1/meeting_direct_connect` | setting-up-platforms | yes |
-| `GET /api/v1/meeting_direct_connect/{id}` | setting-up-platforms | yes |
-| `POST /api/v1/meeting_direct_connect/{id}/leave` | setting-up-platforms | yes |
+| `POST /api/v1/zoom_rtms` | setting-up-platforms | yes |
+| `GET /api/v1/zoom_rtms/{bot_id}` | setting-up-platforms | yes |
+| `POST /api/v1/zoom_rtms/{bot_id}/leave` | setting-up-platforms | yes |
 | `GET /api/v1/calendar/get_events` | scheduling-and-calendars | yes |
 
 ## Docs pages

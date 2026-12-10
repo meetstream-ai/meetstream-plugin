@@ -50,9 +50,9 @@ Public routes that are in the guides but not in the API spec.
 | `DELETE /api/v1/zoom/oauth/credentials/{credential_id}` | Revoke a Zoom credential at Zoom and delete its meeting mappings. | https://docs.meetstream.ai/guides/app-integrations/zoom-oauth-meeting-bots |
 | `POST /api/v1/zoom/oauth/credentials/{credential_id}/sync-meetings` | Map the user's PMI and upcoming scheduled meetings to this credential. | https://docs.meetstream.ai/guides/app-integrations/zoom-oauth-meeting-bots |
 | `GET /api/v1/zoom/meetings-to-credentials` | List meeting-to-credential mappings (meeting_id, credential_id, oauth_app_id, is_pmi). | https://docs.meetstream.ai/guides/app-integrations/zoom-oauth-meeting-bots |
-| `POST /api/v1/meeting_direct_connect` | Start a Zoom RTMS connection session with no bot (zoom_rtms block). US region; enabled per account. | https://docs.meetstream.ai/guides/app-integrations/zoom-rtms-connection |
-| `GET /api/v1/meeting_direct_connect/{id}` | Get a Zoom RTMS session: status, status_changes, recordings. | https://docs.meetstream.ai/guides/app-integrations/zoom-rtms-connection |
-| `POST /api/v1/meeting_direct_connect/{id}/leave` | End a Zoom RTMS session (idempotent). | https://docs.meetstream.ai/guides/app-integrations/zoom-rtms-connection |
+| `POST /api/v1/zoom_rtms` | Start a Zoom RTMS connection session with no bot (zoom_rtms block). US region; enabled per account. | https://docs.meetstream.ai/guides/app-integrations/zoom-rtms-connection |
+| `GET /api/v1/zoom_rtms/{bot_id}` | Get a Zoom RTMS session: status, status_changes, recordings. | https://docs.meetstream.ai/guides/app-integrations/zoom-rtms-connection |
+| `POST /api/v1/zoom_rtms/{bot_id}/leave` | End a Zoom RTMS session (idempotent). | https://docs.meetstream.ai/guides/app-integrations/zoom-rtms-connection |
 | `GET /api/v1/calendar/get_events` | Return calendar events already synced, without calling the calendar provider. | https://docs.meetstream.ai/guides/calendar-integrations/google-calendar-oauth-setup |
 
 ## Retired routes
