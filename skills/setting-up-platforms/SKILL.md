@@ -156,15 +156,15 @@ with `platform: "ZoomRTMS"`, so every `/api/v1/bots/{bot_id}/...` endpoint works
 Needs a Zoom General app with RTMS scopes and the `meeting.rtms_started` / `meeting.rtms_stopped`
 events; US execution region only.
 
-- Option A, forward Zoom's webhook: `POST /api/v1/meeting_direct_connect` with `zoom_rtms`
+- Option A, forward Zoom's webhook: `POST /api/v1/zoom_rtms` with `zoom_rtms`
   (`meeting_uuid`, `rtms_stream_id`, `server_urls`, `signature` =
   HMAC-SHA256(client_secret, "client_id,meeting_uuid,rtms_stream_id") as hex). Answer Zoom within
   3 seconds; a duplicate for an active stream returns 409.
 - Option B, MeetStream receives it: register the app with an `rtms` block
   (`POST /api/v1/zoom/oauth/apps`), point the app's event subscription at the returned
   `webhook_url`; change defaults or stop with `PATCH /api/v1/zoom/oauth/apps/{app_id}`.
-- `GET /api/v1/meeting_direct_connect/{id}` returns status, history and recordings;
-  `POST /api/v1/meeting_direct_connect/{id}/leave` ends it. List with `GET /api/v1/bots?platform=ZoomRTMS`.
+- `GET /api/v1/zoom_rtms/{bot_id}` returns status, history and recordings;
+  `POST /api/v1/zoom_rtms/{bot_id}/leave` ends it. List with `GET /api/v1/bots?platform=ZoomRTMS`.
 - Receive-only: no chat, images, audio, raise hand or agents (400). Live transcription uses
   `meeting_captions` only. `live_video_required.websocket_url` streams H.264 here (the only place
   it works; meeting bots ignore it). `callback_url` deliveries are unsigned, as for bots.
