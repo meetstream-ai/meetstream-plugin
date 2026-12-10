@@ -257,8 +257,8 @@ Q4A.3: Need to also stream raw audio bytes (for your own ML model)?
 
 Q4A.4: Need live video frames out of the meeting?
        └─ Not available on meeting bots: omit live_video_required (bots ignore it
-          and it moves the bot to the larger video tier). Only Zoom Meeting Direct
-          Connect (RTMS) sessions stream video (see setting-up-platforms).
+          and it moves the bot to the larger video tier). Only Zoom RTMS connection
+          sessions stream video (see setting-up-platforms).
 
 ⚠ KEY LIMITATION OF STREAMING: No automatic post-call transcript.
    transcript_id will be null in the create_bot response.

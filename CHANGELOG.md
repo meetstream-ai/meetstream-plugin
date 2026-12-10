@@ -2,6 +2,14 @@
 
 All notable changes to the MeetStream Claude Code plugin.
 
+## [3.5.6] - 2026-12-11
+
+Wording only.
+
+### Changed
+- The create-bot decision tree now says "Zoom RTMS connection" for the sessions that stream video.
+- The 3.5.3 entry of this changelog is shorter.
+
 ## [3.5.5] - 2026-12-10
 
 Zoom RTMS routes (MS-2671).
@@ -19,10 +27,8 @@ Zoom RTMS routes (MS-2671).
 MeetStream's own sample data in every skill and eval.
 
 ### Changed
-- Sample Google Meet link is now `https://meet.google.com/qhv-rnzw-ktp` (was `abc-defg-hij`).
-- Sample Zoom link is now `https://zoom.us/j/95028437166` (was `123456789`).
-- Sample bot name is now "MeetStream Notetaker" (was "Acme Notetaker").
-- "Zoom Meeting Direct Connect" is now called "Zoom RTMS connection". The docs guide moved to `https://docs.meetstream.ai/guides/app-integrations/zoom-rtms-connection` (the old URL redirects). The API path `/api/v1/meeting_direct_connect` does not change.
+- The sample Google Meet link, the sample Zoom link and the sample bot name are now MeetStream's own.
+- The Zoom RTMS connection has its new name. The docs guide is at `https://docs.meetstream.ai/guides/app-integrations/zoom-rtms-connection` (the old URL redirects).
 
 ## [3.5.2] - 2026-12-03
 
