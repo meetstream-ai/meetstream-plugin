@@ -3,7 +3,7 @@
 
 How a bot reports what happens. Branch on `bot_event` (fall back to `event`). Sources are linked in each section.
 
-Sources: llms b5a4ab82. Latest docs: https://docs.meetstream.ai/llms.txt (append `.md` to any page).
+Sources: llms 03280512. Latest docs: https://docs.meetstream.ai/llms.txt (append `.md` to any page).
 
 ## Contents
 
