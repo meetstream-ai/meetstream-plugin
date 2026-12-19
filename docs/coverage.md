@@ -103,7 +103,7 @@ Every API operation, guide-only route and docs page, with the skill that owns it
 
 ## Docs pages
 
-87 items, 0 not yet mentioned in the owning skill's own text.
+116 items, 26 not yet mentioned in the owning skill's own text.
 
 | Item | Owner skill | Mentioned in owner |
 |---|---|---|
@@ -112,12 +112,39 @@ Every API operation, guide-only route and docs page, with the skill that owns it
 | `https://docs.meetstream.ai/api-reference/introduction` | meetstream | yes |
 | `https://docs.meetstream.ai/build-with-ai/agent-quickstarts` | meetstream | yes |
 | `https://docs.meetstream.ai/build-with-ai/agent-skills` | meetstream | yes |
+| `https://docs.meetstream.ai/build-with-ai/antigravity` | meetstream | **no** |
+| `https://docs.meetstream.ai/build-with-ai/chat-assistants` | meetstream | **no** |
 | `https://docs.meetstream.ai/build-with-ai/claude-integration` | meetstream | yes |
+| `https://docs.meetstream.ai/build-with-ai/cline` | meetstream | yes |
+| `https://docs.meetstream.ai/build-with-ai/codex` | meetstream | yes |
+| `https://docs.meetstream.ai/build-with-ai/cursor` | meetstream | yes |
 | `https://docs.meetstream.ai/build-with-ai/docs-for-agents` | meetstream | yes |
+| `https://docs.meetstream.ai/build-with-ai/gemini-cli` | meetstream | **no** |
+| `https://docs.meetstream.ai/build-with-ai/github-copilot` | meetstream | **no** |
+| `https://docs.meetstream.ai/build-with-ai/goose` | meetstream | **no** |
+| `https://docs.meetstream.ai/build-with-ai/hermes` | meetstream | **no** |
+| `https://docs.meetstream.ai/build-with-ai/integrations/agentmail` | meetstream | **no** |
+| `https://docs.meetstream.ai/build-with-ai/integrations/langchain` | meetstream | **no** |
+| `https://docs.meetstream.ai/build-with-ai/integrations/llamaindex` | meetstream | **no** |
+| `https://docs.meetstream.ai/build-with-ai/integrations/n8n` | meetstream | **no** |
+| `https://docs.meetstream.ai/build-with-ai/integrations/overview` | meetstream | **no** |
+| `https://docs.meetstream.ai/build-with-ai/integrations/pipecat` | meetstream | **no** |
+| `https://docs.meetstream.ai/build-with-ai/integrations/universal-agent-adapter` | meetstream | **no** |
+| `https://docs.meetstream.ai/build-with-ai/kiro` | meetstream | **no** |
 | `https://docs.meetstream.ai/build-with-ai/meetstream-cli` | meetstream-cli | yes |
 | `https://docs.meetstream.ai/build-with-ai/meetstream-mcp-server` | meetstream | yes |
+| `https://docs.meetstream.ai/build-with-ai/more-agents` | meetstream | **no** |
+| `https://docs.meetstream.ai/build-with-ai/openclaw` | meetstream | **no** |
+| `https://docs.meetstream.ai/build-with-ai/opencode` | meetstream | **no** |
+| `https://docs.meetstream.ai/build-with-ai/overview` | meetstream | **no** |
 | `https://docs.meetstream.ai/build-with-ai/sdks` | meetstream | yes |
+| `https://docs.meetstream.ai/build-with-ai/windsurf` | meetstream | **no** |
 | `https://docs.meetstream.ai/errors` | debugging-bots | yes |
+| `https://docs.meetstream.ai/errors/authentication-and-access` | debugging-bots | **no** |
+| `https://docs.meetstream.ai/errors/processing-and-bot-failures` | debugging-bots | **no** |
+| `https://docs.meetstream.ai/errors/rate-limits` | debugging-bots | **no** |
+| `https://docs.meetstream.ai/errors/requests-and-resources` | debugging-bots | **no** |
+| `https://docs.meetstream.ai/errors/server-errors-and-capacity` | debugging-bots | **no** |
 | `https://docs.meetstream.ai/guides/app-integrations/gmeet-lobby-admission` | setting-up-platforms | yes |
 | `https://docs.meetstream.ai/guides/app-integrations/google-signed-in-bots` | setting-up-platforms | yes |
 | `https://docs.meetstream.ai/guides/app-integrations/teams-signed-in-bots` | setting-up-platforms | yes |
@@ -188,7 +215,9 @@ Every API operation, guide-only route and docs page, with the skill that owns it
 | `https://docs.meetstream.ai/guides/websockets/bridge-server-architecture` | streaming-live-data | yes |
 | `https://docs.meetstream.ai/guides/websockets/meeting-control-patterns` | streaming-live-data | yes |
 | `https://docs.meetstream.ai/guides/websockets/real-time-audio-streaming` | streaming-live-data | yes |
+| `https://docs.meetstream.ai/migration/migrate-from-nylas` | migrating-from-recall | **no** |
 | `https://docs.meetstream.ai/migration/migrate-from-recall` | migrating-from-recall | yes |
+| `https://docs.meetstream.ai/migration/overview` | migrating-from-recall | **no** |
 | `https://docs.meetstream.ai/navigation` | setting-up-platforms | yes |
 | `https://docs.meetstream.ai/openapi.json` | meetstream | yes |
 | `https://docs.meetstream.ai/openapi.yaml` | meetstream | yes |

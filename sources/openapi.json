@@ -9,7 +9,7 @@
    "post": {
     "operationId": "bots_createBot",
     "summary": "Create Bot",
-    "description": "Use the dropdown above the code panel to see example payloads for common configurations.",
+    "description": "To create a meeting bot, send `POST https://api.meetstream.ai/api/v1/bots/create_bot` with your API key in the `Authorization: Token <YOUR_API_KEY>` header and the meeting URL in `meeting_link`. MeetStream reads the platform (Zoom, Google Meet or Microsoft Teams) from the link and returns `201` with a `bot_id`, which you then use to check the bot's status and to get its recording and transcript.\n\nUse the dropdown above the code panel to see example payloads for common configurations. For a step-by-step walkthrough, see [Create your first bot](/guides/get-started/create-your-first-bot).\n\n**How do I add a bot to a Zoom meeting?** Save your Zoom app's Client ID and Client Secret under **Integrations** > **Zoom** in the dashboard, then send the Zoom invite link as `meeting_link`. The bot joins through your own Zoom app. For a meeting outside your app's Zoom account, also send `zoom.obf_url` or `zoom.zak_url`. See [Zoom](/guides/platforms/zoom) and [Zoom authenticated bots](/guides/app-integrations/zoom-authenticated-bots).\n\n**How do I send the bot later instead of now?** Add `join_at` with an ISO 8601 time up to 90 days ahead. The response then has `status: \"Scheduled\"`. See [Scheduling bots](/guides/features/scheduling-bots).\n\n**Does the bot record video?** Only when you send `video_required: true`. The default is `false`, an audio-only bot, and transcripts, diarization and speaker timelines work without video.\n\n**How do I stop a retry from creating a second bot?** Send an `Idempotency-Key` header, or a `deduplication_key` in the body. See [Deduplication & idempotency keys](/guides/features/deduplication-idempotency-keys).\n\nRelated: [MeetStream Meeting Bot API](https://meetstream.ai/meeting-bot-api) and the [Create Bot Payload Reference](/api-reference/create-bot-payload-reference).",
     "tags": [
      "bots"
     ],
@@ -17,7 +17,7 @@
      {
       "name": "Idempotency-Key",
       "in": "header",
-      "description": "Optional retry key (use a fresh UUID per logical create). If a bot was already created for your account with this key, the API skips creation and replays that bot with HTTP 507. Keys do not expire. A failed create is not cached, so a retry after a failure runs fresh.",
+      "description": "Optional retry key (generate one UUID for each bot you intend to create, and send the same UUID again when you retry that request). If a bot was already created for your account with this key, the API skips creation and replays that bot with HTTP 507. Keys do not expire. A failed create is not cached, so a retry after a failure runs fresh.",
       "required": false,
       "schema": {
        "type": "string"
@@ -96,7 +96,7 @@
       }
      },
      "429": {
-      "description": "Prepaid account bot-creation limit exceeded (5 per minute or 50 per hour for immediate and near-term bots), or no signed-in login is available. No bot is created. Bot creation rate-limit responses include the `Retry-After` header (seconds) and `limit`, `window` (minute or hour) and `retry_after` in the body. Wait that many seconds before you retry, or set `join_at` at least 10 minutes ahead: those bots do not count.",
+      "description": "Prepaid account bot-creation limit exceeded (5 per minute or 50 per hour for immediate and near-term bots), or no bot account is free for a signed-in join. No bot is created. Bot creation rate-limit responses include the `Retry-After` header (seconds) and `limit`, `window` (minute or hour) and `retry_after` in the body. Wait that many seconds before you retry, or set `join_at` at least 10 minutes ahead: those bots do not count.",
       "content": {
        "application/json": {
         "schema": {
@@ -200,7 +200,7 @@
    "delete": {
     "operationId": "bots_deleteScheduledBot",
     "summary": "Delete Scheduled Bot",
-    "description": "Cancel a bot scheduled for a future meeting so it never dials in, for when the meeting is called off or moved.",
+    "description": "Take a bot with a future join time off the schedule, so it is never sent to the meeting. To change the join time instead, call Reschedule Bot.",
     "tags": [
      "bots"
     ],
@@ -675,7 +675,7 @@
    "post": {
     "operationId": "bots_pauseBotRecording",
     "summary": "Pause Bot Recording",
-    "description": "Temporarily pauses capture for a bot that is in a Google Meet, Zoom or Microsoft Teams meeting.\nThe bot remains in the meeting, but recorded and streamed video becomes black, audio becomes\nsilent, and real-time transcription stops producing words. The recording timeline is preserved.\n\nPausing a bot that is already paused changes nothing and returns `409` with `\"status\": \"no_op\"`\nand `\"recording_paused\": true`, so you can tell that no change was made.\n",
+    "description": "Sends a pause command to a bot in a Google Meet, Zoom or Microsoft Teams call and returns `200`\nonce the bot accepts it. While paused, real-time transcription emits no words and the recorded\nand streamed media carries silence and blank frames for that stretch. The bot keeps its seat in\nthe call, and the paused stretch keeps its length in the final file, so later timestamps still\nmatch the meeting clock. Call Resume Bot Recording to continue.\n\nPausing a bot that is already paused changes nothing and returns `409` with `\"status\": \"no_op\"`\nand `\"recording_paused\": true`, so you can tell that no change was made.\n",
     "tags": [
      "bots"
     ],
@@ -763,7 +763,7 @@
    "post": {
     "operationId": "bots_resumeBotRecording",
     "summary": "Resume Bot Recording",
-    "description": "Resumes normal video, audio, stream, and real-time transcription capture for a paused bot\nin a Google Meet, Zoom or Microsoft Teams meeting. The recording continues on the original\ntimeline.\n\nResuming a bot that is already recording changes nothing and returns `409` with\n`\"status\": \"no_op\"` and `\"recording_paused\": false`, so you can tell that no change was made.\n",
+    "description": "Sends a resume command to a paused bot in a Google Meet, Zoom or Microsoft Teams call. Audio,\nvideo, live streams and real-time transcription pick up again in the same recording file, and\nthe paused stretch stays in it as a gap.\n\nResuming a bot that is already recording changes nothing and returns `409` with\n`\"status\": \"no_op\"` and `\"recording_paused\": false`, so you can tell that no change was made.\n",
     "tags": [
      "bots"
     ],
@@ -863,6 +863,15 @@
       "schema": {
        "type": "string"
       }
+     },
+     {
+      "name": "format",
+      "in": "query",
+      "description": "Send `unified` for one timeline shape on every platform. Not case-sensitive. Omit it for the platform's own format. Any other value returns 400.",
+      "required": false,
+      "schema": {
+       "$ref": "#/components/schemas/ApiV1BotsBotIdGetSpeakerTimelineGetParametersFormat"
+      }
      }
     ],
     "responses": {
@@ -872,6 +881,16 @@
        "application/json": {
         "schema": {
          "$ref": "#/components/schemas/Bots_getSpeakerTimeline_Response_200"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Unsupported `format` value.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MessageResponse"
         }
        }
       }
@@ -888,6 +907,16 @@
      },
      "404": {
       "description": "Bot not found, or the timeline is not ready yet. Poll again after the bot has left the meeting.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MessageResponse"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "`format=unified` is not yet available for bots recorded in this region. Call without `format` to get the timeline.",
       "content": {
        "application/json": {
         "schema": {
@@ -1210,7 +1239,7 @@
    "get": {
     "operationId": "bots_listBots",
     "summary": "List Bots",
-    "description": "List every bot in the workspace, filtered by status, platform, date range or your own custom attributes, for dashboards and reconciliation.",
+    "description": "Page through the bots on your account with a cursor, up to 50 per page. Narrow the results by status, platform, a from/to date range, or any custom attribute you attached when you created the bot.",
     "tags": [
      "bots"
     ],
@@ -1718,7 +1747,7 @@
       }
      },
      "409": {
-      "description": "No transcript exists because transcription was not enabled for the bot, or the bot was never admitted to the meeting.",
+      "description": "No transcript was generated because the bot was never admitted to the meeting. Final; do not retry.",
       "content": {
        "application/json": {
         "schema": {
@@ -2242,7 +2271,7 @@
    "post": {
     "operationId": "calendar_scheduleEvent",
     "summary": "Schedule Event",
-    "description": "Schedule a bot for one calendar event so it joins that meeting automatically when it starts.",
+    "description": "Attach a bot to one synced calendar event. MeetStream sends it to the event's meeting link at the start time.",
     "tags": [
      "calendar"
     ],
@@ -2431,7 +2460,7 @@
    "get": {
     "operationId": "calendar_listScheduledBots",
     "summary": "List Scheduled Bots",
-    "description": "Returns all bots with a scheduled join time in the future - both join_at bots and calendar-scheduled bots.",
+    "description": "Lists every bot that is still waiting to join a meeting: bots created with a future join time and bots that calendar sync scheduled.",
     "tags": [
      "calendar"
     ],
@@ -2508,7 +2537,7 @@
    "post": {
     "operationId": "googleLogin_createGoogleDomain",
     "summary": "Create Google Domain",
-    "description": "Register a Google Workspace domain so signed-in bots can authenticate with accounts on it and skip the Google Meet lobby.",
+    "description": "Register the dedicated Google Workspace domain that holds your bot accounts. Do this once, before you add accounts on it. Bots that sign in with those accounts skip the Google Meet lobby.",
     "tags": [
      "googleLogin"
     ],
@@ -2542,7 +2571,7 @@
    "get": {
     "operationId": "googleLogin_listGoogleDomains",
     "summary": "List Google Domains",
-    "description": "List the Google Workspace domains registered for signed-in bots in your workspace, with the status of each.",
+    "description": "List the Google Workspace domains you registered for Google bot accounts, with the status of each.",
     "tags": [
      "googleLogin"
     ],
@@ -2569,7 +2598,7 @@
    "get": {
     "operationId": "googleLogin_getGoogleDomain",
     "summary": "Get Google Domain",
-    "description": "Get the stored configuration for one registered Google Workspace domain used by signed-in bots.",
+    "description": "Get the saved settings for one registered Google Workspace domain, with the bot accounts on it.",
     "tags": [
      "googleLogin"
     ],
@@ -2604,7 +2633,7 @@
    "patch": {
     "operationId": "googleLogin_updateGoogleDomain",
     "summary": "Update Google Domain",
-    "description": "Update a registered Google Workspace domain used by signed-in bots, for example to change its credentials or status.",
+    "description": "Change a registered Google Workspace domain, for example its credentials or status.",
     "tags": [
      "googleLogin"
     ],
@@ -2639,7 +2668,7 @@
    "delete": {
     "operationId": "googleLogin_deleteGoogleDomain",
     "summary": "Delete Google Domain",
-    "description": "Remove a Google Workspace domain from signed-in bots, so bots can no longer authenticate with accounts on that domain.",
+    "description": "Unregister a Google Workspace domain. Bots can then no longer sign in with accounts on it.",
     "tags": [
      "googleLogin"
     ],
@@ -2676,7 +2705,7 @@
    "post": {
     "operationId": "googleLogin_createGoogleLogin",
     "summary": "Create Google Login",
-    "description": "Add a Google account for bots to sign in as, so they join Google Meet as a named participant and bypass the lobby.",
+    "description": "A Google bot account is a user in a Google Workspace that you set aside for MeetStream bots. MeetStream signs in as that user, so the bot shows up in Google Meet under the account's name instead of as a guest, and skips the lobby.\n\nAdd a Google account for bots to sign in as, so they join Google Meet as a named participant and bypass the lobby. Full setup, including the Google Admin steps: [Signed-in bots for Google Meet](/guides/app-integrations/google-signed-in-bots).",
     "tags": [
      "googleLogin"
     ],
@@ -2710,7 +2739,7 @@
    "get": {
     "operationId": "googleLogin_listGoogleLogins",
     "summary": "List Google Logins",
-    "description": "List the Google accounts available to signed-in bots in your workspace, with the status of each login.",
+    "description": "List your Google bot accounts, optionally for one domain, with whether each one is active.",
     "tags": [
      "googleLogin"
     ],
@@ -2748,7 +2777,7 @@
    "get": {
     "operationId": "googleLogin_getGoogleLogin",
     "summary": "Get Google Login",
-    "description": "Get one Google login used by signed-in bots. Key material is never returned.",
+    "description": "Get one Google bot account. Its private key and certificate are never returned.",
     "tags": [
      "googleLogin"
     ],
@@ -2764,7 +2793,7 @@
      {
       "name": "domain",
       "in": "query",
-      "description": "The login domain the login belongs to.",
+      "description": "The registered Google Workspace domain that holds this bot account.",
       "required": true,
       "schema": {
        "type": "string"
@@ -2822,7 +2851,7 @@
    "patch": {
     "operationId": "googleLogin_updateGoogleLogin",
     "summary": "Update Google Login",
-    "description": "Update a stored Google login used by signed-in bots, for example to rotate the credentials behind it.",
+    "description": "Change a Google bot account, for example to rotate its SSO key pair or take it out of use.",
     "tags": [
      "googleLogin"
     ],
@@ -2866,7 +2895,7 @@
    "delete": {
     "operationId": "googleLogin_deleteGoogleLogin",
     "summary": "Delete Google Login",
-    "description": "Delete a stored Google login so bots stop signing in with that account on Google Meet.",
+    "description": "Remove a Google bot account. Bots stop using it for Google Meet joins.",
     "tags": [
      "googleLogin"
     ],
@@ -2882,7 +2911,7 @@
      {
       "name": "domain",
       "in": "query",
-      "description": "The Google Workspace domain the login belongs to.",
+      "description": "The registered Google Workspace domain that holds this bot account.",
       "required": true,
       "schema": {
        "type": "string"
@@ -2912,7 +2941,7 @@
    "post": {
     "operationId": "teamsLogin_createTeamsDomain",
     "summary": "Create Teams Domain",
-    "description": "Register the Microsoft 365 domain your Teams bot accounts sign in with. Do this once before adding accounts or creating signed-in Teams bots.",
+    "description": "Register the Microsoft 365 domain your Teams bot accounts sign in with. Do this once, before you add accounts or send Teams bots that sign in.",
     "tags": [
      "teamsLogin"
     ],
@@ -2956,7 +2985,7 @@
    "get": {
     "operationId": "teamsLogin_listTeamsDomains",
     "summary": "List Teams Domains",
-    "description": "List the Microsoft 365 domains registered for signed-in Teams bots, with how many accounts each has and how many are active.",
+    "description": "List the Microsoft 365 domains registered for Teams bot accounts, with how many accounts each has and how many are active.",
     "tags": [
      "teamsLogin"
     ],
@@ -3082,7 +3111,7 @@
    "delete": {
     "operationId": "teamsLogin_deleteTeamsDomain",
     "summary": "Delete Teams Domain",
-    "description": "Remove a Teams login domain and every bot account registered under it. Signed-in Teams bots can no longer use it.",
+    "description": "Remove a Teams login domain and every bot account registered under it. Teams bots can no longer sign in with it.",
     "tags": [
      "teamsLogin"
     ],
@@ -3129,7 +3158,7 @@
    "post": {
     "operationId": "teamsLogin_createTeamsLogin",
     "summary": "Create Teams Login",
-    "description": "Register a Microsoft 365 bot account for signed-in Teams joins. The password is write-only, and each account runs one bot at a time.",
+    "description": "Register a Microsoft 365 account that Teams bots sign in as. The password is write-only, and each account runs one bot at a time.",
     "tags": [
      "teamsLogin"
     ],
@@ -3330,7 +3359,7 @@
    "delete": {
     "operationId": "teamsLogin_deleteTeamsLogin",
     "summary": "Delete Teams Login",
-    "description": "Delete a registered Teams bot account so signed-in Teams bots stop using it.",
+    "description": "Delete a registered Teams bot account. Teams bots stop signing in with it.",
     "tags": [
      "teamsLogin"
     ],
@@ -3361,6 +3390,215 @@
        "application/json": {
         "schema": {
          "$ref": "#/components/schemas/TeamsLoginError"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "TokenAuth": []
+     }
+    ]
+   }
+  },
+  "/api/v1/zoom_rtms": {
+   "post": {
+    "operationId": "zoomRtms_startZoomRtmsSession",
+    "summary": "Start Zoom RTMS Session",
+    "tags": [
+     "zoomRtms"
+    ],
+    "responses": {
+     "201": {
+      "description": "A Zoom RTMS session was accepted.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ZoomRtmsSession"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Invalid request.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "description": "Any type"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Missing or invalid API key.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "description": "Any type"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Zoom RTMS is unavailable for the account, or the balance is too low.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "description": "Any type"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "A session is already active for this stream ID.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "description": "Any type"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "The account runs outside the supported execution region.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "description": "Any type"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "The session could not be started.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "description": "Any type"
+        }
+       }
+      }
+     }
+    },
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ZoomRtmsStartRequest"
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "TokenAuth": []
+     }
+    ]
+   }
+  },
+  "/api/v1/zoom_rtms/{bot_id}": {
+   "get": {
+    "operationId": "zoomRtms_getZoomRtmsSession",
+    "summary": "Get Zoom RTMS Session",
+    "tags": [
+     "zoomRtms"
+    ],
+    "parameters": [
+     {
+      "name": "bot_id",
+      "in": "path",
+      "description": "The Zoom RTMS session ID.",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Session status, history and recording links.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ZoomRtmsSession"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Missing or invalid API key.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "description": "Any type"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Zoom RTMS session not found.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/GetZoomRtmsSessionRequestNotFoundError"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "TokenAuth": []
+     }
+    ]
+   }
+  },
+  "/api/v1/zoom_rtms/{bot_id}/leave": {
+   "post": {
+    "operationId": "zoomRtms_endZoomRtmsSession",
+    "summary": "End Zoom RTMS Session",
+    "tags": [
+     "zoomRtms"
+    ],
+    "parameters": [
+     {
+      "name": "bot_id",
+      "in": "path",
+      "description": "The Zoom RTMS session ID.",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The session is stopping or has already ended.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Zoom_RTMS_endZoomRtmsSession_Response_200"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Missing or invalid API key.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "description": "Any type"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Zoom RTMS session not found.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/EndZoomRtmsSessionRequestNotFoundError"
         }
        }
       }
@@ -3764,11 +4002,11 @@
       }
      },
      "409": {
-      "description": "No transcript exists because transcription was not enabled for the bot, or the bot was never admitted to the meeting.",
+      "description": "No transcript exists. Final; do not retry. When the bot was created without a transcription provider, the body is `{\"code\": \"TRANSCRIPTION_NOT_ENABLED\", \"message\": \"Transcription was not enabled for this bot.\"}`. When the bot was never admitted to the meeting, the body has only `message`.",
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/MessageResponse"
+         "$ref": "#/components/schemas/GetTranscriptByBotIdRequestConflictError"
         }
        }
       }
@@ -3817,6 +4055,9 @@
   },
   {
    "name": "teamsLogin"
+  },
+  {
+   "name": "zoomRtms"
   },
   {
    "name": "mia"
@@ -3905,7 +4146,7 @@
       "description": "With sign_in_email, true fails if that account is busy or unhealthy; false falls back to another available account on the domain."
      }
     },
-    "description": "Join Google Meet signed in, as an account on a Google Workspace domain registered through the Google login endpoints. See /guides/app-integrations/google-signed-in-bots.",
+    "description": "Join Google Meet signed in, as an account on a Google Workspace domain registered through the Google signed-in bot endpoints. See /guides/app-integrations/google-signed-in-bots.",
     "title": "SignedInJoinGoogle"
    },
    "SignedInJoinTeams": {
@@ -3929,7 +4170,7 @@
       "description": "With sign_in_email, true returns 409 if that account is busy or deactivated; false falls back to another available account."
      }
     },
-    "description": "Join Microsoft Teams signed in, as a Microsoft 365 account on a domain registered through the Teams login endpoints. The bot shows that account's display name and picture, so bot_name and bot_image_url are not applied. Each account runs one bot at a time. A `teams` block with a wrong type or a missing required field returns `400` with a message that names the field. Sending `teams` for a non-Teams link also returns `400`. See /guides/app-integrations/teams-signed-in-bots.",
+    "description": "Join Microsoft Teams signed in, as a Microsoft 365 account on a domain registered through the Teams bot account endpoints. The bot shows that account's display name and picture, so bot_name and bot_image_url are not applied. Each account runs one bot at a time. A `teams` block with a wrong type or a missing required field returns `400` with a message that names the field. Sending `teams` for a non-Teams link also returns `400`. See /guides/app-integrations/teams-signed-in-bots.",
     "title": "SignedInJoinTeams"
    },
    "CreateBotRequestSocketConnectionUrl": {
@@ -3939,7 +4180,7 @@
       "type": "string"
      }
     },
-    "description": "WebSocket URL for two-way audio/data bridge connection.",
+    "description": "WebSocket URL for two-way control of the bot. The bot connects out to it, sends `{\"type\": \"ready\", \"bot_id\": \"...\"}`, and runs the JSON commands you send (the `command` key names each one). Wait for `{\"command\": \"meeting_ready\"}` before you send commands. On a bot without `agent_config_id` the URL is used as given; on a bot with `agent_config_id`, MeetStream inserts the bot ID after the host (`wss://host/<bot_id>/path`).",
     "title": "CreateBotRequestSocketConnectionUrl"
    },
    "CreateBotRequestLiveAudioRequired": {
@@ -3949,7 +4190,7 @@
       "type": "string"
      }
     },
-    "description": "WebSocket URL to stream live audio output from the meeting.",
+    "description": "WebSocket URL to stream live audio output from the meeting. The same URL rules as `socket_connection_url` apply.",
     "title": "CreateBotRequestLiveAudioRequired"
    },
    "CreateBotRequestLiveVideoRequired": {
@@ -3980,7 +4221,7 @@
       "type": "string"
      }
     },
-    "description": "Webhook URL to receive live transcription events.",
+    "description": "Webhook URL to receive live transcript POSTs. Required with a streaming provider, and rejected without one. These POSTs are not signed: put a secret token in the URL and check it.",
     "title": "CreateBotRequestLiveTranscriptionRequired"
    },
    "AutomaticLeaveConfigBotDetectionUsingParticipantNames": {
@@ -3991,21 +4232,21 @@
       "items": {
        "type": "string"
       },
-      "description": "Case-insensitive substrings. A participant counts as a bot when their display name contains any of them."
+      "description": "Name fragments to look for, for example `Notes`, `Recorder` or `Assistant`. Letter case is ignored, and a fragment anywhere in the display name is a hit."
      },
      "activate_after": {
       "type": "integer",
       "minimum": 60,
       "maximum": 1800,
       "default": 300,
-      "description": "Seconds after the bot is admitted before the check arms."
+      "description": "Grace period in seconds after admission. MeetStream starts checking names only after it ends."
      },
      "timeout": {
       "type": "integer",
       "minimum": 5,
       "maximum": 300,
       "default": 5,
-      "description": "Seconds to wait once every remaining participant matches before leaving. Resets if a human reappears."
+      "description": "Once all other attendees are hits, the bot exits after this many seconds. An attendee whose name is not a hit resets the countdown."
      }
     },
     "required": [
@@ -4020,7 +4261,7 @@
       "$ref": "#/components/schemas/AutomaticLeaveConfigBotDetectionUsingParticipantNames"
      }
     },
-    "description": "Leave when every remaining participant looks like another notetaker bot. Opt-in; only the `using_participant_names` mechanism is supported and other keys are rejected with 400.",
+    "description": "Opt-in rule that ends the session when the only attendees left are other recorders or AI assistants. MeetStream recognizes them by display name. `using_participant_names` is the only key accepted; any other key returns 400.",
     "title": "AutomaticLeaveConfigBotDetection"
    },
    "AutomaticLeaveConfig": {
@@ -4030,47 +4271,47 @@
       "type": "integer",
       "minimum": 60,
       "maximum": 1800,
-      "description": "Seconds to wait in the waiting room before leaving. 60 to 600 on Google Meet, 60 to 1200 on Zoom, 60 to 1800 on Microsoft Teams. Default 600 (1200 on Teams)."
+      "description": "Lobby limit in seconds: how long the bot waits for a host to admit it before it gives up. Allowed range: Microsoft Teams 60-1800, Zoom 60-1200, Google Meet 60-600. Default 600 (1200 on Teams)."
      },
      "no_one_joined_timeout": {
       "type": "integer",
       "minimum": 60,
       "maximum": 1800,
-      "description": "Seconds to stay in an empty meeting, waiting for the first other participant to join. 60 to 1800. Default 600 (1200 on Teams)."
+      "description": "Empty-room limit in seconds: how long the admitted bot stays when nobody else has arrived yet. 60-1800. Default 600 (1200 on Teams)."
      },
      "everyone_left_timeout": {
       "type": "integer",
       "minimum": 60,
       "maximum": 1800,
-      "description": "Seconds to stay after everyone else leaves. 60 to 1800. Default 600 (1200 on Teams)."
+      "description": "Alone limit in seconds, counted from the moment the last other attendee drops off. 60-1800. Default 600 (1200 on Teams)."
      },
      "voice_inactivity_timeout": {
       "type": "integer",
       "minimum": 60,
       "maximum": 1800,
       "default": 600,
-      "description": "Seconds without speech before the bot leaves. 60 to 1800. Default 600."
+      "description": "Silence limit in seconds. The bot exits after this long with no one speaking. 60-1800. Default 600."
      },
      "in_call_recording_timeout": {
       "type": "integer",
       "minimum": 600,
       "maximum": 18000,
       "default": 14400,
-      "description": "Maximum seconds to stay in the call while recording. 600 to 18000. Default 14400 (4 hours)."
+      "description": "Hard cap on recording length in seconds. The bot ends the session when it is reached. 600-18000. Default 14400 (4 hours)."
      },
      "recording_permission_denied_timeout": {
       "type": "integer",
       "minimum": 60,
       "maximum": 600,
       "default": 600,
-      "description": "Zoom only. Seconds to wait for the host to answer the bot's recording request before the bot leaves. 60 to 600. Default 600."
+      "description": "Zoom only. Consent limit in seconds: how long the bot waits for the host to approve or deny its request to record. 60-600. Default 600."
      },
      "bot_detection": {
       "$ref": "#/components/schemas/AutomaticLeaveConfigBotDetection",
-      "description": "Leave when every remaining participant looks like another notetaker bot. Opt-in; only the `using_participant_names` mechanism is supported and other keys are rejected with 400."
+      "description": "Opt-in rule that ends the session when the only attendees left are other recorders or AI assistants. MeetStream recognizes them by display name. `using_participant_names` is the only key accepted; any other key returns 400."
      }
     },
-    "description": "Configure how long the bot should remain in the meeting under different conditions before leaving automatically. All timeout values are specified in seconds and accept integer values only.",
+    "description": "Exit rules for the bot. Each limit is a whole number of seconds; when one is reached, the bot leaves the call. Omit a field to keep its default.",
     "title": "AutomaticLeaveConfig"
    },
    "RecordingConfigVideoLayout": {
@@ -4403,9 +4644,11 @@
     "type": "string",
     "enum": [
      "raw",
+     "word_level",
      "sentence"
     ],
     "default": "raw",
+    "description": "`raw` sends interim results (`is_final: false`) and then the final result for the same speech. `sentence` sends one finished sentence per POST. `word_level` sends one new word per POST. Any other value returns 400.",
     "title": "RecordingConfigTranscriptProviderAssemblyaiStreamingTranscriptionMode"
    },
    "RecordingConfigTranscriptProviderAssemblyaiStreamingEncoding": {
@@ -4425,7 +4668,8 @@
      },
      "transcription_mode": {
       "$ref": "#/components/schemas/RecordingConfigTranscriptProviderAssemblyaiStreamingTranscriptionMode",
-      "default": "raw"
+      "default": "raw",
+      "description": "`raw` sends interim results (`is_final: false`) and then the final result for the same speech. `sentence` sends one finished sentence per POST. `word_level` sends one new word per POST. Any other value returns 400."
      },
      "sample_rate": {
       "type": "integer",
@@ -4463,22 +4707,15 @@
     "description": "All fields are optional. Omitted fields use the provider's default.",
     "title": "RecordingConfigTranscriptProviderAssemblyaiStreaming"
    },
-   "RecordingConfigTranscriptProviderDeepgramStreamingModel": {
-    "type": "string",
-    "enum": [
-     "nova-2"
-    ],
-    "default": "nova-2",
-    "title": "RecordingConfigTranscriptProviderDeepgramStreamingModel"
-   },
    "RecordingConfigTranscriptProviderDeepgramStreamingTranscriptionMode": {
     "type": "string",
     "enum": [
-     "sentence",
-     "word",
-     "raw"
+     "raw",
+     "word_level",
+     "sentence"
     ],
-    "default": "sentence",
+    "default": "raw",
+    "description": "`raw` sends interim results (`is_final: false`) and then the final result for the same speech. `sentence` sends one finished sentence per POST. `word_level` sends one new word per POST. Any other value returns 400.",
     "title": "RecordingConfigTranscriptProviderDeepgramStreamingTranscriptionMode"
    },
    "RecordingConfigTranscriptProviderDeepgramStreamingEncoding": {
@@ -4493,12 +4730,13 @@
     "type": "object",
     "properties": {
      "model": {
-      "$ref": "#/components/schemas/RecordingConfigTranscriptProviderDeepgramStreamingModel",
-      "default": "nova-2"
+      "type": "string",
+      "description": "Deepgram model, for example `nova-3`. The default differs by platform, so set it explicitly."
      },
      "transcription_mode": {
       "$ref": "#/components/schemas/RecordingConfigTranscriptProviderDeepgramStreamingTranscriptionMode",
-      "default": "sentence"
+      "default": "raw",
+      "description": "`raw` sends interim results (`is_final: false`) and then the final result for the same speech. `sentence` sends one finished sentence per POST. `word_level` sends one new word per POST. Any other value returns 400."
      },
      "language": {
       "type": "string",
@@ -4546,6 +4784,17 @@
     "description": "`pulse-2` is English only. Any other value returns 400.",
     "title": "RecordingConfigTranscriptProviderSmallestStreamingModel"
    },
+   "RecordingConfigTranscriptProviderSmallestStreamingTranscriptionMode": {
+    "type": "string",
+    "enum": [
+     "raw",
+     "word_level",
+     "sentence"
+    ],
+    "default": "raw",
+    "description": "`raw` sends interim results (`is_final: false`) and then the final result for the same speech. `sentence` sends one finished sentence per POST. `word_level` sends one new word per POST. Any other value returns 400.",
+    "title": "RecordingConfigTranscriptProviderSmallestStreamingTranscriptionMode"
+   },
    "RecordingConfigTranscriptProviderSmallestStreaming": {
     "type": "object",
     "properties": {
@@ -4557,10 +4806,84 @@
      "language": {
       "type": "string",
       "default": "en"
+     },
+     "transcription_mode": {
+      "$ref": "#/components/schemas/RecordingConfigTranscriptProviderSmallestStreamingTranscriptionMode",
+      "default": "raw",
+      "description": "`raw` sends interim results (`is_final: false`) and then the final result for the same speech. `sentence` sends one finished sentence per POST. `word_level` sends one new word per POST. Any other value returns 400."
      }
     },
     "description": "Smallest AI live transcription. Use it with `live_transcription_required.webhook_url`. Uses the same Smallest AI key as `smallest`. All fields are optional.",
     "title": "RecordingConfigTranscriptProviderSmallestStreaming"
+   },
+   "RecordingConfigTranscriptProviderMeetstreamStreamingTranscriptionMode": {
+    "type": "string",
+    "enum": [
+     "raw",
+     "word_level",
+     "sentence"
+    ],
+    "default": "raw",
+    "description": "`raw` sends interim results (`is_final: false`) and then the final result for the same speech. `sentence` sends one finished sentence per POST. `word_level` sends one new word per POST. Any other value returns 400.",
+    "title": "RecordingConfigTranscriptProviderMeetstreamStreamingTranscriptionMode"
+   },
+   "RecordingConfigTranscriptProviderMeetstreamStreaming": {
+    "type": "object",
+    "properties": {
+     "transcription_mode": {
+      "$ref": "#/components/schemas/RecordingConfigTranscriptProviderMeetstreamStreamingTranscriptionMode",
+      "default": "raw",
+      "description": "`raw` sends interim results (`is_final: false`) and then the final result for the same speech. `sentence` sends one finished sentence per POST. `word_level` sends one new word per POST. Any other value returns 400."
+     }
+    },
+    "description": "MeetStream-hosted live transcription. No provider key needed. Use it with `live_transcription_required.webhook_url`.",
+    "title": "RecordingConfigTranscriptProviderMeetstreamStreaming"
+   },
+   "RecordingConfigTranscriptProviderSarvamStreamingTranscriptionMode": {
+    "type": "string",
+    "enum": [
+     "raw",
+     "word_level",
+     "sentence"
+    ],
+    "default": "raw",
+    "description": "`raw` sends interim results (`is_final: false`) and then the final result for the same speech. `sentence` sends one finished sentence per POST. `word_level` sends one new word per POST. Any other value returns 400.",
+    "title": "RecordingConfigTranscriptProviderSarvamStreamingTranscriptionMode"
+   },
+   "RecordingConfigTranscriptProviderSarvamStreaming": {
+    "type": "object",
+    "properties": {
+     "transcription_mode": {
+      "$ref": "#/components/schemas/RecordingConfigTranscriptProviderSarvamStreamingTranscriptionMode",
+      "default": "raw",
+      "description": "`raw` sends interim results (`is_final: false`) and then the final result for the same speech. `sentence` sends one finished sentence per POST. `word_level` sends one new word per POST. Any other value returns 400."
+     }
+    },
+    "description": "Sarvam live transcription with your Sarvam key. Use it with `live_transcription_required.webhook_url`.",
+    "title": "RecordingConfigTranscriptProviderSarvamStreaming"
+   },
+   "RecordingConfigTranscriptProviderJigsawstackStreamingTranscriptionMode": {
+    "type": "string",
+    "enum": [
+     "raw",
+     "word_level",
+     "sentence"
+    ],
+    "default": "raw",
+    "description": "`raw` sends interim results (`is_final: false`) and then the final result for the same speech. `sentence` sends one finished sentence per POST. `word_level` sends one new word per POST. Any other value returns 400.",
+    "title": "RecordingConfigTranscriptProviderJigsawstackStreamingTranscriptionMode"
+   },
+   "RecordingConfigTranscriptProviderJigsawstackStreaming": {
+    "type": "object",
+    "properties": {
+     "transcription_mode": {
+      "$ref": "#/components/schemas/RecordingConfigTranscriptProviderJigsawstackStreamingTranscriptionMode",
+      "default": "raw",
+      "description": "`raw` sends interim results (`is_final: false`) and then the final result for the same speech. `sentence` sends one finished sentence per POST. `word_level` sends one new word per POST. Any other value returns 400."
+     }
+    },
+    "description": "Interfaze (formerly JigsawStack) live transcription with your Interfaze key. Google Meet only. Use it with `live_transcription_required.webhook_url`.",
+    "title": "RecordingConfigTranscriptProviderJigsawstackStreaming"
    },
    "RecordingConfigTranscriptProvider": {
     "type": "object",
@@ -4604,9 +4927,21 @@
      "smallest_streaming": {
       "$ref": "#/components/schemas/RecordingConfigTranscriptProviderSmallestStreaming",
       "description": "Smallest AI live transcription. Use it with `live_transcription_required.webhook_url`. Uses the same Smallest AI key as `smallest`. All fields are optional."
+     },
+     "meetstream_streaming": {
+      "$ref": "#/components/schemas/RecordingConfigTranscriptProviderMeetstreamStreaming",
+      "description": "MeetStream-hosted live transcription. No provider key needed. Use it with `live_transcription_required.webhook_url`."
+     },
+     "sarvam_streaming": {
+      "$ref": "#/components/schemas/RecordingConfigTranscriptProviderSarvamStreaming",
+      "description": "Sarvam live transcription with your Sarvam key. Use it with `live_transcription_required.webhook_url`."
+     },
+     "jigsawstack_streaming": {
+      "$ref": "#/components/schemas/RecordingConfigTranscriptProviderJigsawstackStreaming",
+      "description": "Interfaze (formerly JigsawStack) live transcription with your Interfaze key. Google Meet only. Use it with `live_transcription_required.webhook_url`."
      }
     },
-    "description": "Transcription provider config. Use one provider key per request.",
+    "description": "Transcription provider config, keyed by provider name. Send one post-call provider and, for live text, one streaming provider (`*_streaming`). `meetstream` and `jigsawstack` cannot be combined. A streaming provider needs `live_transcription_required.webhook_url`.",
     "title": "RecordingConfigTranscriptProvider"
    },
    "RecordingConfigTranscript": {
@@ -4614,7 +4949,7 @@
     "properties": {
      "provider": {
       "$ref": "#/components/schemas/RecordingConfigTranscriptProvider",
-      "description": "Transcription provider config. Use one provider key per request."
+      "description": "Transcription provider config, keyed by provider name. Send one post-call provider and, for live text, one streaming provider (`*_streaming`). `meetstream` and `jigsawstack` cannot be combined. A streaming provider needs `live_transcription_required.webhook_url`."
      }
     },
     "required": [
@@ -4712,12 +5047,12 @@
      "audio_mixed_mp3": {
       "type": "boolean",
       "default": false,
-      "description": "Also produce an MP3 copy of the mixed meeting audio, returned as `audio_mp3_url` by Get Bot Audio. Requires `audio_required: true`. Can also be set inside `recording_config`; the top-level value wins when both are sent."
+      "description": "Set `true` to get the blended meeting audio as an MP3 file too. Get Bot Audio then adds `audio_mp3_url`. Needs `audio_required: true`. Accepted here or inside `recording_config`; when both are sent, this top-level value is used."
      },
      "audio_separate_mp3": {
       "type": "boolean",
       "default": false,
-      "description": "Also produce MP3 copies of each per-participant audio segment, returned as `download_url_mp3` by Get Audio Streams. Requires `audio_separate_streams: true`. Can also be set inside `recording_config`."
+      "description": "Set `true` to get an MP3 file for every per-participant audio segment too. Get Audio Streams then adds `download_url_mp3` to each item. Needs `audio_separate_streams: true`. Accepted here or inside `recording_config`."
      },
      "deduplication_key": {
       "type": "string",
@@ -4771,11 +5106,11 @@
      "join_at": {
       "type": "string",
       "format": "date-time",
-      "description": "ISO 8601 datetime to schedule the bot to join the meeting."
+      "description": "Send the bot later instead of now: an ISO 8601 timestamp with a UTC offset, up to 90 days ahead. The create call then answers with `status: \"Scheduled\"`."
      },
      "agent_config_id": {
       "type": "string",
-      "description": "The ID of a MIA agent configuration. When you set it, MeetStream connects the bot to the hosted agent, so you do not need to send `socket_connection_url` or `live_audio_required`."
+      "description": "The ID of a MIA agent configuration. When you set it, MeetStream connects the bot to the hosted agent. Do not also send `socket_connection_url` or `live_audio_required`: MeetStream keeps your URLs instead of the hosted agent's, and the agent gets no audio or control on that channel. An ID that does not exist returns 400."
      },
      "custom_attributes": {
       "type": "object",
@@ -4786,11 +5121,11 @@
      },
      "socket_connection_url": {
       "$ref": "#/components/schemas/CreateBotRequestSocketConnectionUrl",
-      "description": "WebSocket URL for two-way audio/data bridge connection."
+      "description": "WebSocket URL for two-way control of the bot. The bot connects out to it, sends `{\"type\": \"ready\", \"bot_id\": \"...\"}`, and runs the JSON commands you send (the `command` key names each one). Wait for `{\"command\": \"meeting_ready\"}` before you send commands. On a bot without `agent_config_id` the URL is used as given; on a bot with `agent_config_id`, MeetStream inserts the bot ID after the host (`wss://host/<bot_id>/path`)."
      },
      "live_audio_required": {
       "$ref": "#/components/schemas/CreateBotRequestLiveAudioRequired",
-      "description": "WebSocket URL to stream live audio output from the meeting."
+      "description": "WebSocket URL to stream live audio output from the meeting. The same URL rules as `socket_connection_url` apply."
      },
      "live_video_required": {
       "$ref": "#/components/schemas/CreateBotRequestLiveVideoRequired",
@@ -4802,7 +5137,7 @@
      },
      "live_transcription_required": {
       "$ref": "#/components/schemas/CreateBotRequestLiveTranscriptionRequired",
-      "description": "Webhook URL to receive live transcription events."
+      "description": "Webhook URL to receive live transcript POSTs. Required with a streaming provider, and rejected without one. These POSTs are not signed: put a secret token in the URL and check it."
      },
      "automatic_leave": {
       "$ref": "#/components/schemas/AutomaticLeaveConfig"
@@ -5163,14 +5498,15 @@
       "type": "boolean"
      },
      "platform": {
-      "type": "string"
+      "type": "string",
+      "description": "`mobile_app` when the camera feed is portrait, otherwise `desktop`."
      },
      "extra_data": {
       "type": "object",
       "additionalProperties": {
        "description": "Any type"
       },
-      "description": "Keyed by platform (`google_meet`, `microsoft_teams` or `zoom`), holding `static_participant_id`."
+      "description": "One key named after the meeting platform (`google_meet`, `zoom` or `microsoft_teams`). Inside it, `static_participant_id` is an opaque id that stays the same for this person across the meeting's files."
      }
     },
     "title": "RecordingStreamsResponseItemsParticipant"
@@ -5259,14 +5595,15 @@
       "type": "boolean"
      },
      "platform": {
-      "type": "string"
+      "type": "string",
+      "description": "`mobile_app` when the participant's camera feed was portrait, otherwise `desktop`."
      },
      "extra_data": {
       "type": "object",
       "additionalProperties": {
        "description": "Any type"
       },
-      "description": "Keyed by platform (`google_meet`, `microsoft_teams` or `zoom`), holding `static_participant_id`."
+      "description": "One key named after the meeting platform (`google_meet`, `zoom` or `microsoft_teams`). Inside it, `static_participant_id` is an opaque id that stays the same for this person across the meeting's files."
      }
     },
     "title": "BotAudioStreamsResponseItemsParticipant"
@@ -5505,6 +5842,13 @@
      "command"
     ],
     "title": "ResumeRecordingResponse"
+   },
+   "ApiV1BotsBotIdGetSpeakerTimelineGetParametersFormat": {
+    "type": "string",
+    "enum": [
+     "unified"
+    ],
+    "title": "ApiV1BotsBotIdGetSpeakerTimelineGetParametersFormat"
    },
    "SpeakerTimelineResponseChunksItems": {
     "type": "object",
@@ -6081,20 +6425,21 @@
     "properties": {
      "id": {
       "type": "integer",
-      "description": "100, 200, 300 ... in order of first appearance."
+      "description": "Speaker number within this transcript. MeetStream numbers speakers as they first talk, in steps of 100, so the third new voice gets 300."
      },
      "name": {
       "type": "string"
      },
      "platform": {
-      "type": "string"
+      "type": "string",
+      "description": "Always `desktop` in the current transcript format."
      },
      "extra_data": {
       "type": "object",
       "additionalProperties": {
        "description": "Any type"
       },
-      "description": "Keyed by platform (`google_meet`, `zoom` or `microsoft_teams`), holding `static_participant_id`."
+      "description": "One key named after the meeting platform (`google_meet`, `zoom` or `microsoft_teams`). Inside it, `static_participant_id` is an opaque id that stays the same for this person across the meeting's files."
      }
     },
     "title": "GetTranscriptionV2SchemaItemsParticipant"
@@ -7597,6 +7942,7 @@
      "if_required"
     ],
     "default": "always",
+    "description": "Stored with the domain and shown in the dashboard as **Always** (`always`) or **Optional** (`if_required`). Each bot request decides whether it signs in, through `google_meet.login_required`.",
     "title": "LoginGroupRequestLoginMode"
    },
    "LoginGroupRequest": {
@@ -7604,14 +7950,15 @@
     "properties": {
      "sso_workspace_domain": {
       "type": "string",
-      "description": "The Google Workspace domain your bot accounts belong to."
+      "description": "Primary domain of the dedicated Google Workspace that holds your bot accounts, for example `example.com`."
      },
      "name": {
       "type": "string"
      },
      "login_mode": {
       "$ref": "#/components/schemas/LoginGroupRequestLoginMode",
-      "default": "always"
+      "default": "always",
+      "description": "Stored with the domain and shown in the dashboard as **Always** (`always`) or **Optional** (`if_required`). Each bot request decides whether it signs in, through `google_meet.login_required`."
      }
     },
     "required": [
@@ -7802,7 +8149,7 @@
      "sso_private_key_pem",
      "sso_cert_pem"
     ],
-    "description": "Google signed-in bot accounts authenticate with the SSO key pair from the setup guide, not a password.",
+    "description": "A Google bot account signs in with the SSO key pair you create during setup. There is no password.",
     "title": "GoogleLoginCreateRequest"
    },
    "CreateGoogleLoginResponse": {
@@ -7899,7 +8246,7 @@
     "properties": {
      "domain": {
       "type": "string",
-      "description": "The Google Workspace domain the login belongs to."
+      "description": "The registered Google Workspace domain that holds this bot account."
      },
      "is_active": {
       "type": "boolean"
@@ -7966,7 +8313,7 @@
     "enum": [
      "always"
     ],
-    "description": "Teams accepts only `always`.",
+    "description": "Only `always` is accepted for Teams, because a Teams bot account signs in on every join.",
     "title": "TeamsDomainCreateRequestLoginMode"
    },
    "TeamsDomainCreateRequest": {
@@ -7981,7 +8328,7 @@
      },
      "login_mode": {
       "$ref": "#/components/schemas/TeamsDomainCreateRequestLoginMode",
-      "description": "Teams accepts only `always`."
+      "description": "Only `always` is accepted for Teams, because a Teams bot account signs in on every join."
      }
     },
     "required": [
@@ -8250,6 +8597,214 @@
      }
     },
     "title": "UpdateTeamsLoginResponse"
+   },
+   "ZoomRtmsStartRequestZoomRtmsServerUrls": {
+    "oneOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    ],
+    "title": "ZoomRtmsStartRequestZoomRtmsServerUrls"
+   },
+   "ZoomRtmsStartRequestZoomRtms": {
+    "type": "object",
+    "properties": {
+     "meeting_uuid": {
+      "type": "string"
+     },
+     "rtms_stream_id": {
+      "type": "string"
+     },
+     "server_urls": {
+      "$ref": "#/components/schemas/ZoomRtmsStartRequestZoomRtmsServerUrls"
+     },
+     "signature": {
+      "type": "string",
+      "description": "The hexadecimal HMAC-SHA256 signature for the Zoom stream."
+     }
+    },
+    "required": [
+     "meeting_uuid",
+     "rtms_stream_id",
+     "server_urls",
+     "signature"
+    ],
+    "title": "ZoomRtmsStartRequestZoomRtms"
+   },
+   "ZoomRtmsStartRequestAutomaticLeave": {
+    "type": "object",
+    "properties": {
+     "in_call_recording_timeout": {
+      "type": "integer",
+      "minimum": 600,
+      "maximum": 18000
+     }
+    },
+    "title": "ZoomRtmsStartRequestAutomaticLeave"
+   },
+   "ZoomRtmsStartRequest": {
+    "type": "object",
+    "properties": {
+     "zoom_rtms": {
+      "$ref": "#/components/schemas/ZoomRtmsStartRequestZoomRtms"
+     },
+     "bot_name": {
+      "type": "string"
+     },
+     "callback_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "custom_attributes": {
+      "type": "object",
+      "additionalProperties": {
+       "description": "Any type"
+      }
+     },
+     "recording_config": {
+      "type": "object",
+      "additionalProperties": {
+       "description": "Any type"
+      }
+     },
+     "live_transcription_required": {
+      "type": "object",
+      "additionalProperties": {
+       "description": "Any type"
+      }
+     },
+     "live_audio_required": {
+      "type": "object",
+      "additionalProperties": {
+       "description": "Any type"
+      }
+     },
+     "live_video_required": {
+      "type": "object",
+      "additionalProperties": {
+       "description": "Any type"
+      }
+     },
+     "video_required": {
+      "type": "boolean"
+     },
+     "video_separate_streams": {
+      "type": "boolean"
+     },
+     "audio_separate_streams": {
+      "type": "boolean"
+     },
+     "audio_separate_mp3": {
+      "type": "boolean"
+     },
+     "automatic_leave": {
+      "$ref": "#/components/schemas/ZoomRtmsStartRequestAutomaticLeave"
+     }
+    },
+    "required": [
+     "zoom_rtms"
+    ],
+    "title": "ZoomRtmsStartRequest"
+   },
+   "ZoomRtmsSessionLinks": {
+    "type": "object",
+    "properties": {
+     "leave": {
+      "type": "string"
+     }
+    },
+    "title": "ZoomRtmsSessionLinks"
+   },
+   "ZoomRtmsSession": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "bot_id": {
+      "type": "string"
+     },
+     "platform": {
+      "type": "string"
+     },
+     "status": {
+      "type": "object",
+      "additionalProperties": {
+       "description": "Any type"
+      }
+     },
+     "status_changes": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": {
+        "description": "Any type"
+       }
+      }
+     },
+     "recordings": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": {
+        "description": "Any type"
+       }
+      }
+     },
+     "zoom_rtms": {
+      "type": "object",
+      "additionalProperties": {
+       "description": "Any type"
+      }
+     },
+     "transcript_id": {
+      "type": "string"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "links": {
+      "$ref": "#/components/schemas/ZoomRtmsSessionLinks"
+     }
+    },
+    "title": "ZoomRtmsSession"
+   },
+   "GetZoomRtmsSessionRequestNotFoundError": {
+    "type": "object",
+    "properties": {
+     "error": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "error"
+    ],
+    "title": "GetZoomRtmsSessionRequestNotFoundError"
+   },
+   "Zoom_RTMS_endZoomRtmsSession_Response_200": {
+    "type": "object",
+    "properties": {},
+    "description": "Empty response body",
+    "title": "Zoom RTMS_endZoomRtmsSession_Response_200"
+   },
+   "EndZoomRtmsSessionRequestNotFoundError": {
+    "type": "object",
+    "properties": {
+     "error": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "error"
+    ],
+    "title": "EndZoomRtmsSessionRequestNotFoundError"
    },
    "MiaCreateConfigRequestMode": {
     "type": "string",
@@ -8976,6 +9531,19 @@
      }
     ],
     "title": "Transcription_getTranscriptByBotId_Response_200"
+   },
+   "GetTranscriptByBotIdRequestConflictError": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": "string",
+      "description": "Present when transcription was not enabled for the bot."
+     },
+     "message": {
+      "type": "string"
+     }
+    },
+    "title": "GetTranscriptByBotIdRequestConflictError"
    }
   },
   "securitySchemes": {
