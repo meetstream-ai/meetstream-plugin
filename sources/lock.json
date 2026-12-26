@@ -1,26 +1,26 @@
 {
   "pages": {
-    "https://docs.meetstream.ai/build-with-ai/meetstream-cli": "b4e24c3502b97e56706c152844fc6d0475fc529cb02f63ce0672efe2d65dcbc4",
-    "https://docs.meetstream.ai/errors": "d2fa709e08ffed692b07e9727a4418a8e3391b4deedaac085208c4b2edb4a968",
-    "https://docs.meetstream.ai/guides/app-integrations/zoom-authenticated-bots": "9b77d74531b92eabbb9a3d2ab4f1a483fb635100fc3335a8a375e496d1a4b557",
-    "https://docs.meetstream.ai/guides/app-integrations/zoom-rtms-connection": "fed163cc6f8a7edf548b4b617b6867265f3333ca70dc3c0acfc2ed6b763d718f",
-    "https://docs.meetstream.ai/guides/app-integrations/zoom-oauth-meeting-bots": "a03ff3d45f22383c108f95c27cb34692cf7e83510d53ec37498bdf9ce0e35707",
-    "https://docs.meetstream.ai/guides/calendar-integrations/google-calendar-oauth-setup": "1d8052f17a2e49d0bbb184c1cea3f07a9ac1954efda736d6288d0d65252023d2",
-    "https://docs.meetstream.ai/guides/features/custom-storage-configurations/overview": "35e255d59c048dec0edcfbe27e2f230f2129e55eafda455770562389488ba5f2",
-    "https://docs.meetstream.ai/guides/features/deduplication-idempotency-keys": "99c3757be953ccf2d0bfbf568ccd47bd1747e573c5c8895635ab787f6facaa38",
-    "https://docs.meetstream.ai/guides/features/participants-and-speaker-timeline": "8a86d97a2a2172dc6b5ce0c43a49445eddd7229b7764f0ef561344bf04d4ed3c",
-    "https://docs.meetstream.ai/guides/features/usage-and-retention": "d7051c5a447c1c72b8b56264397ec1e205d09bc289f3e3fb2f06e90f1d46241b",
-    "https://docs.meetstream.ai/guides/get-started/dashboard-setup": "d216d2d544d902b5b8f863efbdc507e3fdcfd7f3862250fa08ba17e810c4035f",
-    "https://docs.meetstream.ai/guides/mia/pricing-and-keys": "78101f9cd86f1b960395e6e03430557b5b7c6ad298a02b282531cc0aa0a0798f",
-    "https://docs.meetstream.ai/guides/reference/bot-status-and-error-codes": "70cef768385173ab1c230a8f7009f13a41b1610a6eb6ccbb74bf971ba3a8f7bf",
-    "https://docs.meetstream.ai/guides/transcription-recordings/live-transcription": "6d3565aecac3dbd3c87aaf65fbd3025de98577341af01ea9a51f909fe6cc1e4a",
-    "https://docs.meetstream.ai/guides/transcription-recordings/post-call-transcription": "0a733ea645c9db5ac5f81b6f1a3f7bc8b0c9d7dcd3acc98ec743205159e8bf55",
-    "https://docs.meetstream.ai/guides/transcription-recordings/providers/transcription-providers": "ff1ea850be0affcf8f21866b0c57ad62e610efb8beb8f61c4da2575b5e477bdd",
-    "https://docs.meetstream.ai/guides/webhooks/webhook-signature-verification": "67e5fc2c6f5c2bfd717f249df9d178acb52efb8e3de65eb88808cf0fb064904f",
-    "https://docs.meetstream.ai/guides/webhooks/webhooks-and-events": "32a407bdadb30d5b285dbd19c7c4ff150d6f6504db995bacf0a6d313cfae1ba3",
-    "https://docs.meetstream.ai/guides/webhooks/workspace-webhooks": "62fbdb5088f5cedc2ce53f381e62129a870135d02f3e8c1b42cd7e1d11f066d8",
-    "https://docs.meetstream.ai/guides/websockets/meeting-control-patterns": "98f68257f87bed6c67e203c0cdc3526b92fa4236f3433249247a543d77a62839",
-    "https://docs.meetstream.ai/guides/websockets/real-time-audio-streaming": "a86c3828c36458194e3b59d298f5c6654ebcbe389b2b1a314d87cac12957253d"
+    "https://docs.meetstream.ai/build-with-ai/meetstream-cli": "d9f839ea421286cded553b23575a492ea8855cc3e39995eb5e9316105e44555f",
+    "https://docs.meetstream.ai/errors": "ab8cd2ea2b62436c73d5b2942d71f1cee2234d5cbc904ab4059e4b5f8938f492",
+    "https://docs.meetstream.ai/guides/app-integrations/zoom-authenticated-bots": "2c42bc9dcd9cd3cc83a96c0e3706a0f6786929426b9c82df48cbe3133d4b1073",
+    "https://docs.meetstream.ai/guides/app-integrations/zoom-oauth-meeting-bots": "6557e187643a0fb41c1b97a25aae73783d4775442d2442a3294e4698ee087376",
+    "https://docs.meetstream.ai/guides/app-integrations/zoom-rtms-connection": "dd693f34615e6c1beee8985a6fa30e42485e66137dc016ebbd545a3d01802a41",
+    "https://docs.meetstream.ai/guides/calendar-integrations/google-calendar-oauth-setup": "990f5c76c71f9032c79398be85a17a2a26a8deb05427cb51c0f702099c1e257c",
+    "https://docs.meetstream.ai/guides/features/custom-storage-configurations/overview": "0b9bd737d8662701256c0ae660928b1d5e42a9c64a25a36cf59c91e0a68c766f",
+    "https://docs.meetstream.ai/guides/features/deduplication-idempotency-keys": "46ac588a850f4f790509b355031e39667beeb3587ef02310f760e71acf46dcce",
+    "https://docs.meetstream.ai/guides/features/participants-and-speaker-timeline": "01687e7b88971e5a2e95b975c62cd74ad2e443f8298c6be6d69f2ebe5aa8b46d",
+    "https://docs.meetstream.ai/guides/features/usage-and-retention": "8bc39c50b59c94185fd94c7044c6fbb178afc6901dce238cad5d85c90adb94a9",
+    "https://docs.meetstream.ai/guides/get-started/dashboard-setup": "9d5d1393c366bc558b6979e31adb6d519111983dd35dd3c1568a172601865dce",
+    "https://docs.meetstream.ai/guides/mia/pricing-and-keys": "90d1c4dd272c26764fb560a263da77f0d9e13a4307b158f222bd18bb4c25966a",
+    "https://docs.meetstream.ai/guides/reference/bot-status-and-error-codes": "586852a0ef8762735fe430420bdaaba4e25b750cf781df744570a90ac2c05fe7",
+    "https://docs.meetstream.ai/guides/transcription-recordings/live-transcription": "d740e2e581dde91a0c8e51dc8e5baca7cff5a5a4c1b327c5322ec14a378125b4",
+    "https://docs.meetstream.ai/guides/transcription-recordings/post-call-transcription": "443fc82c127c8aa80f495e331cf050a9f2aa4477225a5c5a8949a8f38aca6a00",
+    "https://docs.meetstream.ai/guides/transcription-recordings/providers/transcription-providers": "41444258cdbb49bddce42b3ef813793291faf7d207f0a93b55a7b4b63e1f3dcf",
+    "https://docs.meetstream.ai/guides/webhooks/webhook-signature-verification": "92ca9528620779ea153061a054ca5ca1702c47c7b8752ed579ca85cd56c1e27f",
+    "https://docs.meetstream.ai/guides/webhooks/webhooks-and-events": "0d93b6d959c6db28921bc4da0457e0a28ca9ba95e4936a29a67adea92e1fe166",
+    "https://docs.meetstream.ai/guides/webhooks/workspace-webhooks": "b53be9480b07321b62edc2323af3d94124705a42155fc4596d8ec9e1a12f0363",
+    "https://docs.meetstream.ai/guides/websockets/meeting-control-patterns": "7d48c6c2337100648214b88af76570f33612537e82a5c70b5e5dcc9a56d1a2fe",
+    "https://docs.meetstream.ai/guides/websockets/real-time-audio-streaming": "b92826d147bf5e859c676a05e891712a0ff9c3ec1bf3a772bd2a42cf89c34332"
   },
   "sources": {
     "cli": {
@@ -37,8 +37,8 @@
       "version": "1.1.0"
     },
     "llms": {
-      "fetched": "2026-11-25T05:16:45+00:00",
-      "sha256": "b5a4ab8284f9c4957f20d6add9d9d7ea84c15be30906bccce2d8ef4c88a852bb",
+      "fetched": "2026-12-26T03:19:38+00:00",
+      "sha256": "7b07dd922d05a2d48e213aeeb2dfea7e35fd8d4570ea77235be632fb9c8e5538",
       "url": "https://docs.meetstream.ai/llms.txt"
     },
     "mcp": {
@@ -48,8 +48,8 @@
       "sha256": "0eda25aad23bb4f5de3e97dc4dec07e1b921e7f5aae0aa45b919c793dc2621d1"
     },
     "openapi": {
-      "fetched": "2026-11-26T14:14:13+00:00",
-      "sha256": "63c037d516c8b6f8036274ea685dad448c55e084f1cc18c3bc40d4ea41780b28",
+      "fetched": "2026-12-26T03:19:38+00:00",
+      "sha256": "bbc094d3795bd72db45e4405caddf35ef1b7d36c8fb999b014768c3e0b7752b1",
       "url": "https://docs.meetstream.ai/openapi.yaml",
       "version": "1.0.0"
     }
